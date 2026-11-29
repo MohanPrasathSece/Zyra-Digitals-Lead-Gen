@@ -1,3 +1,17 @@
+import crypto from "crypto";
+
+function hashSha256(val) {
+  if (!val || typeof val !== "string") return undefined;
+  return crypto.createHash("sha256").update(val.trim().toLowerCase()).digest("hex");
+}
+
+function hashPhone(val) {
+  if (!val || typeof val !== "string") return undefined;
+  const cleaned = val.replace(/\D/g, "");
+  if (!cleaned) return undefined;
+  return crypto.createHash("sha256").update(cleaned).digest("hex");
+}
+
 const ALLOWED_ORIGINS = [
   "https://www.zyradigitals.com",
   "https://zyradigitals.com"
@@ -50,7 +64,10 @@ export default async function handler(req, res) {
       event_id,
       event_source_url,
       fbp,
-      fbc
+      fbc,
+      email,
+      phone,
+      name,
     } = body || {};
 
     if (!ALLOWED_EVENTS.includes(event_name)) {
@@ -83,6 +100,15 @@ export default async function handler(req, res) {
     };
 
     if (clientIp) userData.client_ip_address = clientIp;
+    if (email) userData.em = [hashSha256(email)];
+    if (phone) userData.ph = [hashPhone(phone)];
+    if (name) {
+      const parts = name.trim().split(/\s+/);
+      userData.fn = [hashSha256(parts[0])];
+      if (parts.length > 1) {
+        userData.ln = [hashSha256(parts.slice(1).join(" "))];
+      }
+    }
     if (typeof fbp === "string" && fbp.length <= 200) userData.fbp = fbp;
     if (typeof fbc === "string" && fbc.length <= 500) userData.fbc = fbc;
 
@@ -104,7 +130,7 @@ export default async function handler(req, res) {
     }
 
     const metaResponse = await fetch(
-      `https://graph.facebook.com/v25.0/${pixelId}/events?access_token=${encodeURIComponent(accessToken)}`,
+      `https://graph.facebook.com/v21.0/${pixelId}/events?access_token=${encodeURIComponent(accessToken)}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },

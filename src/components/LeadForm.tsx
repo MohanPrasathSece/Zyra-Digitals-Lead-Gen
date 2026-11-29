@@ -4,6 +4,12 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { toast } from "sonner";
 import { SITE } from "@/lib/site";
 
+const getCookie = (name: string): string | undefined => {
+  if (typeof document === "undefined") return undefined;
+  const match = document.cookie.match(new RegExp("(^|;\\s*)(" + name + ")=([^;]*)"));
+  return match ? decodeURIComponent(match[3]) : undefined;
+};
+
 export const SERVICE_OPTIONS = [
   "Website Development",
   "SEO Services",
@@ -95,9 +101,13 @@ const LeadForm = ({
       `Project details: ${details || "-"}`;
 
     const timestamp = new Date().toISOString();
+    const eventId = `lead_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+    const fbp = getCookie("_fbp");
+    const fbc = getCookie("_fbc");
+    const eventSourceUrl = typeof window !== "undefined" ? window.location.href : "https://www.zyradigitals.com/contact";
 
     // 1. Log form submission movement in browser console
-    console.group(`🚀 [Zyra SMTP Client] Form Submission Started (${timestamp})`);
+    console.group(`🚀 [Zyra Lead Pipeline] Form Submission Started (${timestamp})`);
     console.log("📝 Lead Details Collected:", {
       clientName: name,
       businessName: business,
@@ -106,6 +116,7 @@ const LeadForm = ({
       service: chosenService,
       budget: budget,
       projectDetails: details,
+      eventId: eventId,
     });
     console.log("📡 Endpoint Target: POST /api/contact");
     console.log("⏳ Dispatching request to server...");
@@ -114,7 +125,16 @@ const LeadForm = ({
       const fetchPromise = fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, email, message }),
+        body: JSON.stringify({
+          name,
+          phone,
+          email,
+          message,
+          event_id: eventId,
+          event_source_url: eventSourceUrl,
+          fbp,
+          fbc,
+        }),
       });
       const timerPromise = new Promise((resolve) => setTimeout(resolve, 1000));
 
@@ -134,7 +154,7 @@ const LeadForm = ({
 
       console.log("✅ [Zyra SMTP Success] Lead processed successfully!");
       if (data?.steps && Array.isArray(data.steps)) {
-        console.groupCollapsed("📋 Detailed SMTP Delivery Movements:");
+        console.groupCollapsed("📋 Detailed Delivery Movements:");
         data.steps.forEach((step: string) => console.log(step));
         console.groupEnd();
       }
@@ -143,14 +163,21 @@ const LeadForm = ({
       console.log("🆔 Message ID:", data?.messageId);
       console.groupEnd();
 
-      // Push generate_lead conversion event to Google Tag Manager dataLayer (No PII)
+      // Push generate_lead conversion event to Google Tag Manager dataLayer and Meta Pixel
       if (typeof window !== "undefined") {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
+        const win = window as any;
+        win.dataLayer = win.dataLayer || [];
+        win.dataLayer.push({
           event: "generate_lead",
+          event_id: eventId,
           form_name: "contact_form",
           lead_type: "website_enquiry",
         });
+
+        // Trigger Meta Pixel client event with shared eventID for deduplication
+        if (typeof win.fbq === "function") {
+          win.fbq("track", "Lead", {}, { eventID: eventId });
+        }
       }
 
       if (formRef.current) formRef.current.reset();

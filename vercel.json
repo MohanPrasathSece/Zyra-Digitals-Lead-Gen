@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/portfolio",
+      "destination": "/our-work",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/contact",
