@@ -47,10 +47,7 @@ const Services = () => (
                   {service.name}
                 </h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{service.tagline}</p>
-                <p className="mt-4 font-mono text-sm font-semibold text-primary">
-                  From {service.startingPrice}
-                </p>
-                <span className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary transition-all group-hover:gap-3">
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary transition-all group-hover:gap-3">
                   Learn more <ArrowRight size={16} />
                 </span>
               </Link>
@@ -71,7 +68,7 @@ const Services = () => (
 
     <LeadForm
       title="Not sure which service you need?"
-      subtitle="Tell us your goal and we'll recommend the right approach, with a clear price - reply guaranteed within 1 hour."
+      subtitle="Tell us your goal and we'll recommend the right approach with a custom quote - reply guaranteed within 1 hour."
       buttonText="Get My Free Quote"
       badge="Free Proposal"
     />

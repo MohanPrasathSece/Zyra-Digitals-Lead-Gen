@@ -128,8 +128,8 @@ const OurWork = () => {
                 {[
                   {
                     icon: BadgePercent,
-                    title: "Affordable Pricing",
-                    desc: "Clear upfront quotes starting from ₹7,999 with zero hidden fees and full cost transparency.",
+                    title: "Tailored Proposals",
+                    desc: "Clear upfront quotes tailored to your exact project scope with zero hidden fees.",
                   },
                   {
                     icon: Palette,

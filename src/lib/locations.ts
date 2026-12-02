@@ -49,7 +49,7 @@ export const LOCATION_PAGES: LocationPage[] = [
       },
       {
         q: "What affects the price of my website?",
-        a: "The price depends mainly on the number of pages, the features you need, and whether we also create the content and images. Website design starts from ₹7,999 and SEO services start from ₹2,999. You receive a fixed quote before work begins, so there are no surprises.",
+        a: "The quote depends mainly on the number of pages, the features you need, and whether we also create the content and images. You receive a custom fixed quote before work begins, so there are no surprises.",
       },
     ],
     nearby: ["website-design-tiruppur", "website-design-erode", "website-design-salem"],
@@ -90,7 +90,7 @@ export const LOCATION_PAGES: LocationPage[] = [
       },
       {
         q: "Is the quoted price fixed?",
-        a: "Yes. After we understand your scope, we send a fixed written quote covering the agreed pages and features. Website design starts from ₹7,999. If you later add new requirements, we discuss and confirm any change in price before doing the extra work.",
+        a: "Yes. After we understand your scope, we send a fixed written quote covering the agreed pages and features. If you later add new requirements, we discuss and confirm any change in scope before doing the extra work.",
       },
     ],
     nearby: ["website-design-coimbatore", "website-design-erode", "website-design-salem"],
@@ -101,7 +101,7 @@ export const LOCATION_PAGES: LocationPage[] = [
     region: "Tamil Nadu",
     title: "Website Design in Erode | Zyra Digitals",
     metaDescription:
-      "Coimbatore-based Zyra Digitals builds websites for Erode textile and agri businesses, delivered online. Website design from ₹7,999. Free quote in 1 hour.",
+      "Coimbatore-based Zyra Digitals builds websites for Erode textile and agri businesses, delivered online. Free quote in 1 hour.",
     h1: "Website Design for Erode Businesses, Delivered Online",
     tagline: "Websites for Erode textile and agri businesses, built online.",
     intro: [
@@ -131,7 +131,7 @@ export const LOCATION_PAGES: LocationPage[] = [
       },
       {
         q: "How is the cost calculated?",
-        a: "Pricing is based on the number of pages, the features you need, and whether we handle the content and images. Website design starts from ₹7,999, and SEO starts from ₹2,999. You get a fixed quote up front, with no hidden charges.",
+        a: "Your quote is based on the number of pages, the features you need, and whether we handle the content and images. You get a custom written quote up front, with no hidden charges.",
       },
     ],
     nearby: ["website-design-coimbatore", "website-design-tiruppur", "website-design-salem"],
@@ -142,7 +142,7 @@ export const LOCATION_PAGES: LocationPage[] = [
     region: "Tamil Nadu",
     title: "Website Design in Salem | Zyra Digitals",
     metaDescription:
-      "Zyra Digitals, based in Coimbatore, designs affordable websites for Salem businesses, delivered remotely. Website design from ₹7,999. Free quote in 1 hour.",
+      "Zyra Digitals, based in Coimbatore, designs professional websites for Salem businesses, delivered remotely. Free quote in 1 hour.",
     h1: "Affordable Website Design for Salem Businesses",
     tagline: "A fast, mobile-friendly website for your Salem business.",
     intro: [
@@ -172,7 +172,7 @@ export const LOCATION_PAGES: LocationPage[] = [
       },
       {
         q: "What determines my website cost?",
-        a: "The main factors are page count, required features, and whether we create the content and images for you. Website design starts from ₹7,999 and SEO services from ₹2,999. We provide a fixed quote before starting, so you can compare options clearly.",
+        a: "The main factors are page count, required features, and whether we create the content and images for you. We provide a custom written quote before starting, so you can compare options clearly.",
       },
     ],
     nearby: ["website-design-coimbatore", "website-design-erode", "website-design-tiruppur"],
@@ -213,7 +213,7 @@ export const LOCATION_PAGES: LocationPage[] = [
       },
       {
         q: "How do you price a more complex site?",
-        a: "Costs depend on page count, features and content needs, and more complex projects are quoted accordingly. Website design starts from ₹7,999. We always agree a fixed price in writing before development, so there are no surprises later.",
+        a: "Quotes depend on page count, features and content needs, and more complex projects are scoped accordingly. We always agree a fixed quote in writing before development, so there are no surprises later.",
       },
     ],
     nearby: ["website-design-coimbatore", "website-design-kochi", "website-design-salem"],
@@ -254,7 +254,7 @@ export const LOCATION_PAGES: LocationPage[] = [
       },
       {
         q: "What factors affect the price?",
-        a: "The price depends on the number of pages, the features required, and whether we prepare content and images. Website design starts from ₹7,999, and SEO services start from ₹2,999. You receive a fixed quote before work begins.",
+        a: "The quote depends on the number of pages, the features required, and whether we prepare content and images. You receive a tailored written quote before work begins.",
       },
     ],
     nearby: ["website-design-coimbatore", "website-design-chennai", "website-design-salem"],

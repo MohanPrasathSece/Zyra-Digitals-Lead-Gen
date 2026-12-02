@@ -43,7 +43,6 @@ export const organizationSchema = {
   image: `${SITE_URL}${SITE.ogImage}`,
   email: SITE.email,
   telephone: SITE.phoneHref,
-  priceRange: "INR 1,499-19,999",
   description:
     "Zyra Digitals is a creative digital agency based in Coimbatore, Tamil Nadu, India, offering website design and development, SEO and branding services for small and medium businesses, dental clinics, interior designers and professional service providers.",
   address: postalAddress,
@@ -75,30 +74,21 @@ export const organizationSchema = {
       {
         "@type": "Offer",
         name: "Website Design & Development",
-        price: "7999",
-        priceCurrency: "INR",
         itemOffered: { "@type": "Service", name: "Website Design & Development" },
       },
       {
         "@type": "Offer",
         name: "Search Engine Optimisation (SEO)",
-        price: "2999",
-        priceCurrency: "INR",
-        description: "Starting price per month",
         itemOffered: { "@type": "Service", name: "Search Engine Optimisation (SEO)" },
       },
       {
         "@type": "Offer",
         name: "Logo Design",
-        price: "4999",
-        priceCurrency: "INR",
         itemOffered: { "@type": "Service", name: "Logo Design" },
       },
       {
         "@type": "Offer",
         name: "Google Business Profile Optimisation",
-        price: "1499",
-        priceCurrency: "INR",
         itemOffered: { "@type": "Service", name: "Google Business Profile Optimisation" },
       },
     ],

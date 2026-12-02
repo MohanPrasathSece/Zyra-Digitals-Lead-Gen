@@ -369,8 +369,7 @@ const SERVICE_FAQS = [
   { q: 'Do you provide branding and logo design?', a: 'We do. From logos and colour systems to brand guidelines and social media assets, we create a consistent identity that makes your business look credible and memorable.' },
 ];
 
-// Published service definitions for the two primary service pages. Prices mirror
-// the packages shown on the pages themselves - nothing here is invented.
+// Published service definitions for the two primary service pages.
 const SERVICE_DEFS = {
   '/web-design': {
     name: 'Website Design & Development',
@@ -378,9 +377,9 @@ const SERVICE_DEFS = {
       'Professional website design and development for businesses in Coimbatore and across India, including business websites, e-commerce stores and lead-generation websites.',
     serviceType: 'Website design and development',
     offers: [
-      { name: 'Portfolio Website', price: '7999' },
-      { name: 'Business Website', price: '11999' },
-      { name: 'E-commerce Website', price: '19999' },
+      { name: 'Portfolio Website' },
+      { name: 'Business Website' },
+      { name: 'E-commerce Website' },
     ],
     faqs: SERVICE_FAQS,
   },
@@ -390,9 +389,9 @@ const SERVICE_DEFS = {
       'SEO services for businesses in Coimbatore and across India, including local SEO, on-page SEO, technical SEO, content optimisation and monthly reporting.',
     serviceType: 'Search engine optimisation',
     offers: [
-      { name: 'Starter SEO (Local SEO)', price: '2999' },
-      { name: 'Growth SEO (Complete SEO)', price: '5999' },
-      { name: 'Authority SEO (SEO + Lead Tracking)', price: '9999' },
+      { name: 'Starter SEO (Local SEO)' },
+      { name: 'Growth SEO (Complete SEO)' },
+      { name: 'Authority SEO (SEO + Lead Tracking)' },
     ],
     faqs: SERVICE_FAQS,
   },
@@ -423,8 +422,8 @@ const LANDING_PAGES = [
   // Location pages
   { path: '/website-design-coimbatore', name: 'Coimbatore', group: 'location', priority: '0.9', title: 'Website Design in Coimbatore | Zyra Digitals', desc: 'Zyra Digitals is a Coimbatore-based agency building fast, mobile-friendly websites for local businesses. Free quote within 1 hour.' },
   { path: '/website-design-tiruppur', name: 'Tiruppur', group: 'location', priority: '0.7', title: 'Website Design in Tiruppur | Zyra Digitals', desc: 'Zyra Digitals, a Coimbatore-based agency, designs websites for Tiruppur garment and textile businesses. Work delivered online. Free quote within 1 hour.' },
-  { path: '/website-design-erode', name: 'Erode', group: 'location', priority: '0.7', title: 'Website Design in Erode | Zyra Digitals', desc: 'Coimbatore-based Zyra Digitals builds websites for Erode textile and agri businesses, delivered online. Website design from ₹7,999. Free quote in 1 hour.' },
-  { path: '/website-design-salem', name: 'Salem', group: 'location', priority: '0.7', title: 'Website Design in Salem | Zyra Digitals', desc: 'Zyra Digitals, based in Coimbatore, designs affordable websites for Salem businesses, delivered remotely. Website design from ₹7,999. Free quote in 1 hour.' },
+  { path: '/website-design-erode', name: 'Erode', group: 'location', priority: '0.7', title: 'Website Design in Erode | Zyra Digitals', desc: 'Coimbatore-based Zyra Digitals builds websites for Erode textile and agri businesses, delivered online. Free quote in 1 hour.' },
+  { path: '/website-design-salem', name: 'Salem', group: 'location', priority: '0.7', title: 'Website Design in Salem | Zyra Digitals', desc: 'Zyra Digitals, based in Coimbatore, designs professional websites for Salem businesses, delivered remotely. Free quote in 1 hour.' },
   { path: '/website-design-chennai', name: 'Chennai', group: 'location', priority: '0.7', title: 'Website Design in Chennai | Zyra Digitals', desc: 'Zyra Digitals, a Coimbatore-based agency, builds fast, mobile-friendly websites for Chennai businesses. Delivered online. Free quote within 1 hour.' },
   { path: '/website-design-kochi', name: 'Kochi', group: 'location', priority: '0.7', title: 'Website Design in Kochi | Zyra Digitals', desc: 'Coimbatore-based Zyra Digitals designs websites for Kochi tourism, trade and service businesses. Work delivered online. Free quote within 1 hour.' },
 
@@ -440,20 +439,6 @@ const LANDING_PAGES = [
 ];
 
 const LANDING_BY_PATH = Object.fromEntries(LANDING_PAGES.map((p) => [p.path, p]));
-const SERVICE_STARTING_PRICES = {
-  '/logo-design': '4999',
-  '/ecommerce-website-design': '12999',
-  '/website-redesign': '7999',
-  '/landing-page-design': '7999',
-  '/website-maintenance': '2499',
-  '/local-seo': '2999',
-  '/google-business-profile-optimisation': '1499',
-  '/ui-ux-design': '7999',
-  '/mvp-development': '12999',
-  '/website-speed-optimisation': '7999',
-  '/wordpress-website-design': '7999',
-  '/seo-content-writing': '4999',
-};
 
 // Routes included in the XML sitemap (path + priority). Keep in sync with public/sitemap.xml.
 const SITEMAP_ROUTES = [
@@ -539,8 +524,8 @@ app.get('/rss.xml', (req, res) => {
 
 const SEO_MAP = {
   '/': { title: 'Zyra Digitals | Web Design, SEO & Branding Agency in Coimbatore', desc: 'Zyra Digitals is a web design, SEO and branding agency in Coimbatore. 100+ websites delivered. We build fast, high-converting websites that bring enquiries, calls and bookings. Free quote within 1 hour.' },
-  '/web-design': { title: 'Website Design in Coimbatore | Web Design Company - Zyra Digitals', desc: 'Looking for professional website design in Coimbatore? Zyra Digitals builds fast, mobile-friendly websites that bring enquiries, from ₹7,999. 100+ websites delivered. Free quote within 1 hour.' },
-  '/seo': { title: 'SEO Services in Coimbatore | Packages from ₹2,999 - Zyra Digitals', desc: 'SEO services from ₹2,999 per month. Three transparent plans - Starter, Growth and Authority - covering local SEO, technical SEO, content and conversion tracking. Working 100% online with clients worldwide.' },
+  '/web-design': { title: 'Website Design in Coimbatore | Web Design Company - Zyra Digitals', desc: 'Looking for professional website design in Coimbatore? Zyra Digitals builds fast, mobile-friendly websites that bring enquiries. 100+ websites delivered. Free quote within 1 hour.' },
+  '/seo': { title: 'SEO Services in Coimbatore | Growth & Local SEO Packages - Zyra Digitals', desc: 'Three structured SEO plans - Starter, Growth and Authority - covering local SEO, technical SEO, content and conversion tracking. Working 100% online with clients worldwide.' },
   '/industries': { title: 'Industries We Serve | Zyra Digitals', desc: 'Web design and SEO for dental clinics, interior designers, real estate and solar companies.' },
   '/industries/dental-clinics': { title: 'Web Design & SEO for Dental Clinics | Zyra Digitals', desc: 'Patient-focused dental websites with online booking and local SEO that keep your appointment book full.' },
   '/industries/interior-designers': { title: 'Web Design & SEO for Interior Designers | Zyra Digitals', desc: 'Image-led portfolio websites that turn visitors into interior design consultation and quote requests.' },
@@ -680,8 +665,7 @@ function buildSchemaGraph(route, title, description) {
       ]
     : [];
 
-  // Service pages additionally get a Service node (with published package
-  // prices as Offer nodes) and a FAQPage node. Both are served in the raw HTML
+  // Service pages additionally get a Service node and a FAQPage node. Both are served in the raw HTML
   // so that non-JavaScript search and answer-engine crawlers can read them.
   const landingService = LANDING_BY_PATH[route];
   const service = SERVICE_DEFS[route] || (
@@ -690,8 +674,6 @@ function buildSchemaGraph(route, title, description) {
           name: landingService.name,
           description: landingService.desc,
           serviceType: landingService.name,
-          startingPrice: SERVICE_STARTING_PRICES[route],
-          monthly: route === '/website-maintenance',
         }
       : null
   );
@@ -710,31 +692,16 @@ function buildSchemaGraph(route, title, description) {
             { '@type': 'State', name: 'Tamil Nadu' },
             { '@type': 'Country', name: 'India' },
           ],
-          offers: (service.offers || [
-            {
-              name: `${service.name} starting price`,
-              price: service.startingPrice,
-              description: `Starting price${service.monthly ? ' per month' : ''}; final pricing depends on the agreed project scope.`,
-            },
-          ]).map((offer) => ({
-            '@type': 'Offer',
-            name: offer.name,
-            price: offer.price,
-            priceCurrency: 'INR',
-            ...(offer.description ? { description: offer.description } : {}),
-            ...(service.monthly
-              ? {
-                  priceSpecification: {
-                    '@type': 'UnitPriceSpecification',
-                    price: offer.price,
-                    priceCurrency: 'INR',
-                    unitText: 'MONTH',
-                  },
-                }
-              : {}),
-            availability: 'https://schema.org/InStock',
-            url: `${BASE_URL}${route}`,
-          })),
+          ...(service.offers
+            ? {
+                offers: service.offers.map((offer) => ({
+                  '@type': 'Offer',
+                  name: offer.name,
+                  availability: 'https://schema.org/InStock',
+                  url: `${BASE_URL}${route}`,
+                })),
+              }
+            : {}),
         },
         ...(service.faqs
           ? [{
@@ -775,7 +742,6 @@ function buildSchemaGraph(route, title, description) {
         url: BASE_URL,
         logo: { '@type': 'ImageObject', url: `${BASE_URL}/zyra-digitals-logo.svg` },
         image: `${BASE_URL}/zyra-digitals-logo.jpg`,
-        priceRange: 'INR 1,499-19,999',
         email: 'zyradigitalsofficial@gmail.com',
         telephone: '+919025421149',
         description: 'Zyra Digitals is a creative digital agency based in Coimbatore, Tamil Nadu, India, offering website design and development, SEO and branding services.',
@@ -806,30 +772,21 @@ function buildSchemaGraph(route, title, description) {
             {
               '@type': 'Offer',
               name: 'Website Design & Development',
-              price: '7999',
-              priceCurrency: 'INR',
               itemOffered: { '@type': 'Service', name: 'Website Design & Development' },
             },
             {
               '@type': 'Offer',
               name: 'Search Engine Optimisation (SEO)',
-              price: '2999',
-              priceCurrency: 'INR',
-              description: 'Starting price per month',
               itemOffered: { '@type': 'Service', name: 'Search Engine Optimisation (SEO)' },
             },
             {
               '@type': 'Offer',
               name: 'Logo Design',
-              price: '4999',
-              priceCurrency: 'INR',
               itemOffered: { '@type': 'Service', name: 'Logo Design' },
             },
             {
               '@type': 'Offer',
               name: 'Google Business Profile Optimisation',
-              price: '1499',
-              priceCurrency: 'INR',
               itemOffered: { '@type': 'Service', name: 'Google Business Profile Optimisation' },
             },
           ],

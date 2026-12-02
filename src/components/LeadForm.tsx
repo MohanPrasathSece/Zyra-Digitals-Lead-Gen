@@ -1,5 +1,5 @@
 import { useState, FormEvent, useRef } from "react";
-import { CheckCircle2, Briefcase, IndianRupee, Mail, Phone, User, AlertCircle } from "lucide-react";
+import { CheckCircle2, Briefcase, Mail, Phone, User, AlertCircle } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { SITE } from "@/lib/site";
@@ -19,24 +19,28 @@ export const SERVICE_OPTIONS = [
 
 export const SERVICE_BUDGET_PACKAGES: Record<string, string[]> = {
   website: [
-    "Professional Website (₹7,999)",
-    "Business Website (₹11,999)",
-    "Corporate Website (₹19,999)",
+    "Professional Website",
+    "Business Website",
+    "Corporate Website",
+    "Custom / Not Sure Yet",
   ],
   seo: [
-    "Starter SEO (₹2,999/mo)",
-    "Growth SEO (₹5,999/mo)",
-    "Authority SEO (₹9,999/mo)",
+    "Starter SEO (Local SEO)",
+    "Growth SEO (Complete SEO)",
+    "Authority SEO (SEO + Lead Tracking)",
+    "Custom / Not Sure Yet",
   ],
   branding: [
-    "Starter Branding (₹2,999)",
-    "Growth Branding (₹5,999)",
-    "Complete Brand Suite (₹9,999)",
+    "Starter Branding (Essential Logo)",
+    "Growth Branding (Brand Identity)",
+    "Complete Brand Suite (Full Brand System)",
+    "Custom / Not Sure Yet",
   ],
   multiple: [
-    "₹10,000",
-    "₹20,000",
-    "₹30,000+",
+    "Website + SEO Bundle",
+    "Website + Branding Bundle",
+    "Complete Digital Suite (Web + SEO + Branding)",
+    "Custom Requirement",
   ],
 };
 
@@ -97,7 +101,7 @@ const LeadForm = ({
     const message =
       `Business name: ${business || "-"}\n` +
       `Service required: ${chosenService}\n` +
-      `Budget: ${budget || "-"}\n\n` +
+      `Selected Package: ${budget || "-"}\n\n` +
       `Project details: ${details || "-"}`;
 
     const timestamp = new Date().toISOString();
@@ -317,7 +321,7 @@ const LeadForm = ({
 
               <div>
                 <label className="block text-[13px] font-medium text-foreground mb-1.5">
-                  Package / Budget <span className="text-destructive">*</span>
+                  Preferred Package <span className="text-destructive">*</span>
                 </label>
                 <select
                   value={budget}
@@ -330,7 +334,7 @@ const LeadForm = ({
                       : "bg-white border-gray-300 text-slate-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
                   }`}
                 >
-                  <option value="">Select a budget...</option>
+                  <option value="">Select a package...</option>
                   {service &&
                     getBudgetPackagesForService(service).map((pkg) => (
                       <option key={pkg} value={pkg}>
@@ -340,7 +344,7 @@ const LeadForm = ({
                 </select>
                 {!service && (
                   <p className="mt-1 text-[11px] text-slate-500">
-                    Pick a service to unlock exact package pricing.
+                    Pick a service to see available packages.
                   </p>
                 )}
               </div>

@@ -33,8 +33,8 @@ const capabilities = [
 
 const principles = [
   {
-    title: "Affordable Pricing",
-    desc: "Fixed starting packages from ₹7,999 with zero hidden charges or unexpected agency markups.",
+    title: "Tailored Proposals",
+    desc: "Clear custom quotes scoped to your exact goals with zero hidden charges or unexpected agency markups.",
   },
   {
     title: "Creative Designs",

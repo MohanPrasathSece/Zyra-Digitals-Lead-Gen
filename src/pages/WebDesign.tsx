@@ -48,8 +48,6 @@ const packages = [
   {
     name: "Professional",
     tag: "Professional Website",
-    price: "₹7,999",
-    period: "onwards",
     summary: "For freelancers, professionals and personal brands",
     features: [
       "Up to 5 pages",
@@ -65,8 +63,6 @@ const packages = [
   {
     name: "Business",
     tag: "Business Website",
-    price: "₹11,999",
-    period: "onwards",
     summary: "For service businesses that want more leads",
     features: [
       "Up to 12 pages",
@@ -83,8 +79,6 @@ const packages = [
   {
     name: "Corporate",
     tag: "Corporate Website",
-    price: "₹19,999",
-    period: "onwards",
     summary: "For established businesses, corporate firms & online stores",
     features: [
       "Unlimited products & categories",
@@ -110,7 +104,7 @@ const WebDesign = () => (
   <div>
     <SEO
       title="Website Design in Coimbatore | Web Design Company"
-      description="Looking for professional website design in Coimbatore? Zyra Digitals builds fast, mobile-friendly websites that bring enquiries, from ₹7,999. 100+ websites delivered. Free quote within 1 hour."
+      description="Looking for professional website design in Coimbatore? Zyra Digitals builds fast, mobile-friendly websites that bring enquiries. 100+ websites delivered. Free quote within 1 hour."
       keywords="website design in Coimbatore, website design company in Coimbatore, web design company Coimbatore, website designers in Coimbatore, web design agency in Coimbatore, business website design Coimbatore, affordable website design Coimbatore, custom website development Coimbatore, ecommerce website design Coimbatore, small business website design Coimbatore, website design packages"
       canonical="/web-design"
       breadcrumbs={[{ name: "Web Design", path: "/web-design" }]}
@@ -121,11 +115,6 @@ const WebDesign = () => (
             "Website design and development services for businesses in Coimbatore and across India, covering portfolio, business, e-commerce, SaaS and landing page websites built to generate enquiries.",
           serviceType: "Website design and development",
           path: "/web-design",
-          offers: [
-            { name: "Professional Website", price: "7999" },
-            { name: "Business Website", price: "11999" },
-            { name: "Corporate Website", price: "19999" },
-          ],
         }),
         faqSchema(serviceFaqs),
       ]}
@@ -170,7 +159,7 @@ const WebDesign = () => (
         <FadeInView>
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary sm:text-sm">Website Packages</p>
-            <h2 className="mb-4 text-foreground">Three packages, transparent starting prices</h2>
+            <h2 className="mb-4 text-foreground">Three packages built for different business stages</h2>
             <p className="text-muted">
               All website packages include unlimited revisions till delivery, mobile-first responsiveness, and full ownership handover.
             </p>
@@ -197,12 +186,7 @@ const WebDesign = () => (
                   {pkg.name}
                 </p>
                 <h3 className={`mt-1 text-xl font-bold ${pkg.featured ? "text-white" : "text-foreground"}`}>{pkg.tag}</h3>
-                <p className={`mt-2 text-sm ${pkg.featured ? "text-white/80" : "text-muted"}`}>{pkg.summary}</p>
-
-                <div className={`mt-5 flex items-end gap-1.5 border-b pb-5 ${pkg.featured ? "border-white/20" : "border-border"}`}>
-                  <span className={`text-3xl font-extrabold ${pkg.featured ? "text-white" : "text-foreground"}`}>{pkg.price}</span>
-                  <span className={`pb-1 text-sm ${pkg.featured ? "text-white/70" : "text-muted"}`}>{pkg.period}</span>
-                </div>
+                <p className={`mt-2 text-sm border-b pb-5 ${pkg.featured ? "border-white/20 text-white/80" : "border-border text-muted"}`}>{pkg.summary}</p>
 
                 <ul className="mt-5 flex-1 space-y-3">
                   {pkg.features.map((f) => (
@@ -333,7 +317,7 @@ const WebDesign = () => (
     {/* Lead generation form */}
     <LeadForm
       title="Get Your Free Website Quote"
-      subtitle="Tell us about your business and we'll send a free website audit plus a custom proposal - guaranteed within 1 hour. Packages start from ₹7,999."
+      subtitle="Tell us about your business and we'll send a free website audit plus a custom proposal - guaranteed within 1 hour."
       buttonText="Request My Free Quote"
       defaultService="Website Design"
     />

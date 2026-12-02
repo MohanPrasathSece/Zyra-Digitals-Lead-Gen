@@ -39,14 +39,6 @@ const ServiceDetail = () => {
             description: service.metaDescription,
             serviceType: service.name,
             path: `/${service.slug}`,
-            offers: [
-              {
-                name: `${service.name} starting price`,
-                price: service.startingPrice.replace(/\D/g, ""),
-                description: `Starting price${service.startingPrice.includes("/mo") ? " per month" : ""}; final pricing depends on the agreed project scope.`,
-                ...(service.startingPrice.includes("/mo") ? { unitText: "MONTH" } : {}),
-              },
-            ],
           }),
           faqSchema(service.faqs),
         ]}
@@ -77,12 +69,12 @@ const ServiceDetail = () => {
 
             <FadeInView delay={0.12}>
               <div className="rounded-2xl bg-primary-muted p-6 text-center">
-                <p className="text-sm font-medium text-muted">Starting from</p>
-                <p className="mt-1 font-mono text-3xl font-bold text-primary">
-                  {service.startingPrice}
+                <p className="text-sm font-semibold uppercase tracking-wide text-primary">Custom Proposal</p>
+                <p className="mt-2 text-lg font-bold text-foreground">
+                  Tailored to Your Scope
                 </p>
                 <p className="mt-2 text-xs text-muted">
-                  Final price depends on scope, confirmed in writing before work begins.
+                  Every project scope and timeline is confirmed in writing before work begins.
                 </p>
                 <Link
                   to="/contact"
@@ -149,7 +141,7 @@ const ServiceDetail = () => {
 
       <LeadForm
         title={`Get Your Free ${service.name} Quote`}
-        subtitle={`Tell us what you need and we'll come back with a clear scope and a fixed price - reply guaranteed within 1 hour.`}
+        subtitle={`Tell us what you need and we'll come back with a clear scope and tailored proposal - reply guaranteed within 1 hour.`}
         buttonText="Request My Free Quote"
         badge="Free Proposal"
       />

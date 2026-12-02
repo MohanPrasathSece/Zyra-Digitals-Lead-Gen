@@ -78,7 +78,7 @@ const LocationDetail = () => {
                   a reply guaranteed within 1 hour during working hours.
                 </p>
                 <p className="mt-4 text-sm text-muted">
-                  Website design starts from <span className="font-semibold text-foreground">₹7,999</span>.
+                  Every project includes a custom written quote confirmed before work begins.
                 </p>
                 <Link
                   to="/contact"

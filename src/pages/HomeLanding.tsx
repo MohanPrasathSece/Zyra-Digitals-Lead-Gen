@@ -42,8 +42,6 @@ const websitePackages = [
   {
     name: "Professional",
     tag: "Professional Website",
-    price: "₹7,999",
-    period: "onwards",
     summary: "For professionals, doctors, clinics and growing personal brands",
     features: [
       "Up to 5 pages",
@@ -59,8 +57,6 @@ const websitePackages = [
   {
     name: "Business",
     tag: "Business Website",
-    price: "₹11,999",
-    period: "onwards",
     summary: "For service businesses that want more leads & enquiries",
     features: [
       "Up to 12 pages",
@@ -77,8 +73,6 @@ const websitePackages = [
   {
     name: "Corporate",
     tag: "Corporate Website",
-    price: "₹19,999",
-    period: "onwards",
     summary: "For established businesses, corporate firms & online stores",
     features: [
       "Unlimited products & categories",
@@ -95,8 +89,8 @@ const websitePackages = [
 
 const whyPoints = [
   {
-    title: "Affordable Pricing",
-    desc: "Transparent rates with zero hidden charges",
+    title: "Tailored Proposals",
+    desc: "Custom quotes scoped to your goals with zero hidden charges",
   },
   {
     title: "Creative Designs",
@@ -216,9 +210,9 @@ const HomeLanding = () => (
         <FadeInView>
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-primary sm:text-sm">
-              Website Packages &amp; Pricing
+              Website Packages
             </p>
-            <h2 className="mb-4 text-foreground">Three Packages, Transparent Starting Prices</h2>
+            <h2 className="mb-4 text-foreground">Three Packages Built Around Your Business</h2>
             <p className="text-muted text-base sm:text-lg">
               Every website is mobile-first, ultra-fast, and built to turn visitors into confirmed client enquiries.
             </p>
@@ -252,24 +246,9 @@ const HomeLanding = () => (
                 >
                   {pkg.tag}
                 </h3>
-                <p className={`mt-2 text-sm ${pkg.featured ? "text-white/85" : "text-muted"}`}>
+                <p className={`mt-2 text-sm border-b pb-5 ${pkg.featured ? "border-white/20 text-white/85" : "border-border text-muted"}`}>
                   {pkg.summary}
                 </p>
-
-                <div
-                  className={`mt-5 flex items-end gap-1.5 border-b pb-5 ${pkg.featured ? "border-white/20" : "border-border"
-                    }`}
-                >
-                  <span
-                    className={`text-3xl font-extrabold ${pkg.featured ? "text-white" : "text-foreground"
-                      }`}
-                  >
-                    {pkg.price}
-                  </span>
-                  <span className={`pb-1 text-sm ${pkg.featured ? "text-white/70" : "text-muted"}`}>
-                    {pkg.period}
-                  </span>
-                </div>
 
                 <ul className="mt-5 flex-1 space-y-3">
                   {pkg.features.map((f) => (

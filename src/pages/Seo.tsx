@@ -20,8 +20,6 @@ const packages = [
   {
     name: "Starter",
     tag: "Local SEO",
-    price: "₹2,999",
-    period: "/month",
     summary: "Get found in your city",
     features: [
       "Google Business Profile setup & optimisation",
@@ -37,8 +35,6 @@ const packages = [
   {
     name: "Growth",
     tag: "Complete SEO",
-    price: "₹5,999",
-    period: "/month",
     summary: "Rank across your full service list",
     features: [
       "Everything in Starter",
@@ -55,8 +51,6 @@ const packages = [
   {
     name: "Authority",
     tag: "SEO + Lead Tracking",
-    price: "₹9,999",
-    period: "/month",
     summary: "Broader SEO with conversion tracking",
     features: [
       "Everything in Growth",
@@ -98,9 +92,9 @@ const seoProcess = [
 const Seo = () => (
   <div>
     <SEO
-      title="SEO Services in Coimbatore | Packages from ₹2,999 - Zyra Digitals"
-      description="SEO services from ₹2,999 per month. Three transparent plans - Starter, Growth and Authority - covering local SEO, technical SEO, content and conversion tracking. Working 100% online with clients worldwide."
-      keywords="SEO services, SEO packages, SEO price per month, local SEO, technical SEO, on-page SEO, Google ranking, SEO company Coimbatore, keyword research, SEO for small business, Google Business Profile optimisation, SEO retainer India"
+      title="SEO Services in Coimbatore | Growth & Local SEO Packages - Zyra Digitals"
+      description="Three structured SEO plans - Starter, Growth and Authority - covering local SEO, technical SEO, content and conversion tracking. Working 100% online with clients worldwide."
+      keywords="SEO services, SEO packages, SEO retainers, local SEO, technical SEO, on-page SEO, Google ranking, SEO company Coimbatore, keyword research, SEO for small business, Google Business Profile optimisation, SEO retainer India"
       canonical="/seo"
       breadcrumbs={[{ name: "SEO Services", path: "/seo" }]}
       schema={[
@@ -110,11 +104,6 @@ const Seo = () => (
             "SEO services for businesses in Coimbatore and across India, including local SEO, on-page SEO, technical SEO, content optimisation and monthly reporting to improve Google visibility and enquiries.",
           serviceType: "Search engine optimisation",
           path: "/seo",
-          offers: [
-            { name: "Starter SEO (Local SEO)", price: "2999" },
-            { name: "Growth SEO (Complete SEO)", price: "5999" },
-            { name: "Authority SEO (SEO + Lead Tracking)", price: "9999" },
-          ],
         }),
         faqSchema(serviceFaqs),
       ]}
@@ -122,17 +111,17 @@ const Seo = () => (
     <PageBanner
       image={PAGE_BANNERS.seo}
       title={<span className="lg:whitespace-nowrap">SEO Packages Built Around Your Business Goals</span>}
-      subtitle="Three clear plans - starting from ₹2,999 per month. Get found on Google by the customers already searching for your business, and turn that visibility into more enquiries and confirmed bookings."
+      subtitle="Three clear plans tailored to your market. Get found on Google by the customers already searching for your business, and turn that visibility into more enquiries and confirmed bookings."
       badge="Search Engine Optimisation"
     />
 
-    {/* Price highlight strip */}
+    {/* Highlight strip */}
     <section className="bg-gradient-to-br from-blue-950 to-blue-700 py-14">
       <div className="container mx-auto px-6">
         <FadeInView>
           <div className="mx-auto max-w-3xl text-center">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-sky-200 sm:text-sm">Transparent SEO Pricing</p>
-            <h2 className="mb-4 text-white">SEO starting from ₹2,999 per month</h2>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-sky-200 sm:text-sm">Growth-Driven SEO Plans</p>
+            <h2 className="mb-4 text-white">Flexible monthly SEO plans built for growth</h2>
             <p className="text-white/85 leading-relaxed">
               No hidden costs and no long lock-ins. Choose a plan below, or tell us your goals and we'll recommend the right one.
             </p>
@@ -185,12 +174,7 @@ const Seo = () => (
                   {pkg.name}
                 </p>
                 <h3 className={`mt-1 text-xl font-bold ${pkg.featured ? "text-white" : "text-foreground"}`}>{pkg.tag}</h3>
-                <p className={`mt-2 text-sm ${pkg.featured ? "text-white/80" : "text-muted"}`}>{pkg.summary}</p>
-
-                <div className={`mt-5 flex items-end gap-1 border-b pb-5 ${pkg.featured ? "border-white/20" : "border-border"}`}>
-                  <span className={`text-3xl font-extrabold ${pkg.featured ? "text-white" : "text-foreground"}`}>{pkg.price}</span>
-                  <span className={`pb-1 text-sm ${pkg.featured ? "text-white/70" : "text-muted"}`}>{pkg.period}</span>
-                </div>
+                <p className={`mt-2 text-sm border-b pb-5 ${pkg.featured ? "border-white/20 text-white/80" : "border-border text-muted"}`}>{pkg.summary}</p>
 
                 <ul className="mt-5 flex-1 space-y-3">
                   {pkg.features.map((f) => (
@@ -260,7 +244,7 @@ const Seo = () => (
     {/* Lead generation form */}
     <LeadForm
       title="Get Your Free SEO Audit"
-      subtitle="Tell us about your business and we'll review your website and Google presence, then recommend the right plan to bring you more enquiries - reply guaranteed within 1 hour. Plans start from ₹2,999/month."
+      subtitle="Tell us about your business and we'll review your website and Google presence, then recommend the right plan to bring you more enquiries - reply guaranteed within 1 hour."
       buttonText="Request My Free SEO Audit"
       defaultService="SEO"
       badge="Free SEO Audit"
@@ -268,7 +252,7 @@ const Seo = () => (
 
     <CTASection
       title="Not sure which SEO plan fits your business?"
-      subtitle="Share your goals and we'll recommend the right package with transparent, guaranteed pricing - no obligation."
+      subtitle="Share your goals and we'll recommend the right package with a clear custom scope - no obligation."
       buttonText="Get a Free Quote"
       to="/contact"
     />

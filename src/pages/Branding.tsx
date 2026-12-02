@@ -35,9 +35,7 @@ const highlightCards = [
 const brandingPackages = [
   {
     name: "Starter",
-    tag: "Essential Logo (3k)",
-    price: "₹2,999",
-    period: "one-time",
+    tag: "Essential Logo",
     summary: "For startups, clinics, and new solo businesses",
     features: [
       "2 Unique, original logo concepts",
@@ -48,14 +46,12 @@ const brandingPackages = [
       "Full commercial ownership & rights",
       "Delivered within 3–4 business days",
     ],
-    cta: "Choose Starter (₹2,999)",
+    cta: "Choose Starter",
     featured: false,
   },
   {
     name: "Growth",
-    tag: "Brand Identity (6k)",
-    price: "₹5,999",
-    period: "one-time",
+    tag: "Brand Identity",
     summary: "Complete visual identity for growing businesses",
     features: [
       "4 Custom logo design concepts",
@@ -66,14 +62,12 @@ const brandingPackages = [
       "Favicon, web app icon & watermark formats",
       "3 rounds of dedicated refinements",
     ],
-    cta: "Choose Growth (₹5,999)",
+    cta: "Choose Growth",
     featured: true,
   },
   {
     name: "Complete Suite",
-    tag: "Full Brand System (10k)",
-    price: "₹9,999",
-    period: "one-time",
+    tag: "Full Brand System",
     summary: "Full corporate branding & marketing suite",
     features: [
       "Unlimited custom logo concepts & revisions",
@@ -84,7 +78,7 @@ const brandingPackages = [
       "Dedicated senior brand designer",
       "Priority turnaround & lifetime asset storage",
     ],
-    cta: "Choose Complete (₹9,999)",
+    cta: "Choose Complete",
     featured: false,
   },
 ];
@@ -111,8 +105,8 @@ const brandingFaqs = [
 const Branding = () => (
   <div>
     <SEO
-      title="Branding & Logo Design in Coimbatore | Packages from ₹2,999 - Zyra Digitals"
-      description="Professional branding & logo design packages starting from ₹2,999. Three transparent plans: Starter (₹2,999), Growth (₹5,999), and Complete Suite (₹9,999). 100% original concepts, vector source files and full commercial rights."
+      title="Branding & Logo Design in Coimbatore | Brand Identity Packages - Zyra Digitals"
+      description="Professional branding & logo design packages: Starter, Growth, and Complete Suite. 100% original concepts, vector source files and full commercial rights."
       keywords="branding packages, logo design Coimbatore, brand identity design, logo design packages India, corporate branding, brand style guide, business logo design, logo designer Coimbatore"
       canonical="/branding"
       breadcrumbs={[{ name: "Branding", path: "/branding" }]}
@@ -123,11 +117,6 @@ const Branding = () => (
             "Professional branding and logo design packages in Coimbatore and across India, including logo design, brand guidelines, stationery, and social media kits.",
           serviceType: "Brand Identity Design",
           path: "/branding",
-          offers: [
-            { name: "Starter Branding", price: "2999" },
-            { name: "Growth Branding", price: "5999" },
-            { name: "Complete Brand Suite", price: "9999" },
-          ],
         }),
         faqSchema(brandingFaqs),
       ]}
@@ -136,7 +125,7 @@ const Branding = () => (
     <PageBanner
       image={PAGE_BANNERS.website}
       title="Branding & Logo Design Built for Recognition"
-      subtitle="Stand out with a distinct, memorable visual identity. Three transparent packages starting from ₹2,999 with original vector concepts, source files and full commercial ownership."
+      subtitle="Stand out with a distinct, memorable visual identity. Three structured packages with original vector concepts, source files and full commercial ownership."
       badge="Branding & Identity"
     />
 
@@ -173,19 +162,19 @@ const Branding = () => (
       </div>
     </section>
 
-    {/* Pricing packages section */}
-    <section id="pricing" className="py-16 sm:py-24 bg-slate-50/70">
+    {/* Branding packages section */}
+    <section id="packages" className="py-16 sm:py-24 bg-slate-50/70">
       <div className="container mx-auto px-5 sm:px-6">
         <FadeInView>
           <div className="mx-auto max-w-3xl text-center mb-14">
             <span className="inline-block rounded-full bg-primary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-primary mb-3">
-              Transparent Branding Pricing
+              Branding Packages
             </span>
             <h2 className="text-foreground text-3xl sm:text-4xl font-extrabold mb-4">
               Choose your branding package
             </h2>
             <p className="text-muted text-base max-w-2xl mx-auto">
-              Fixed, transparent prices with no hidden charges. Every package includes original concepts and full commercial copyright.
+              Clear deliverables with no hidden charges. Every package includes original concepts and full commercial copyright.
             </p>
           </div>
         </FadeInView>
@@ -216,14 +205,8 @@ const Branding = () => (
                   </p>
                 </div>
 
-                <div className="mb-6 pb-6 border-b border-slate-100">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
-                      {pkg.price}
-                    </span>
-                    <span className="text-xs font-medium text-slate-500">/{pkg.period}</span>
-                  </div>
-                  <p className="mt-1 text-[11px] text-emerald-600 font-semibold">
+                <div className="mb-6 pb-5 border-b border-slate-100">
+                  <p className="text-xs font-semibold text-emerald-600">
                     ✓ Full copyright ownership included
                   </p>
                 </div>
