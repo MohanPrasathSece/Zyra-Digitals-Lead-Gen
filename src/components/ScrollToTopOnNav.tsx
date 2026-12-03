@@ -1,9 +1,10 @@
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
 declare global {
   interface Window {
     dataLayer?: Record<string, unknown>[];
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
@@ -16,6 +17,7 @@ const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffec
 
 const ScrollToTopOnNav = () => {
   const { pathname, search, hash } = useLocation();
+  const isFirstRoute = useRef(true);
 
   useIsomorphicLayoutEffect(() => {
     // If navigating to an in-page anchor hash (e.g. #get-quote)
@@ -59,6 +61,16 @@ const ScrollToTopOnNav = () => {
         page_title: document.title,
       });
     }
+  }, [pathname, search]);
+
+  useEffect(() => {
+    // Meta Pixel base code in index.html tracks the first PageView on load, so skip
+    // this first render and report every client-side route change after it.
+    if (isFirstRoute.current) {
+      isFirstRoute.current = false;
+      return;
+    }
+    window.fbq?.("track", "PageView");
   }, [pathname, search]);
 
   return null;
