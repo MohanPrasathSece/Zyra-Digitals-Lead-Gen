@@ -1,95 +1,4 @@
 import nodemailer from "nodemailer";
-import crypto from "crypto";
-
-function hashSha256(val) {
-  if (!val || typeof val !== "string") return undefined;
-  return crypto.createHash("sha256").update(val.trim().toLowerCase()).digest("hex");
-}
-
-function hashPhone(val) {
-  if (!val || typeof val !== "string") return undefined;
-  const cleaned = val.replace(/\D/g, "");
-  if (!cleaned) return undefined;
-  return crypto.createHash("sha256").update(cleaned).digest("hex");
-}
-
-async function sendMetaCapiLeadEvent({
-  name,
-  phone,
-  email,
-  eventId,
-  sourceUrl,
-  fbp,
-  fbc,
-  clientIp,
-  userAgent,
-}) {
-  const pixelId = process.env.META_PIXEL_ID;
-  const accessToken = process.env.META_ACCESS_TOKEN;
-
-  if (!pixelId || !accessToken) {
-    console.warn("[Meta CAPI] Skipped: META_PIXEL_ID or META_ACCESS_TOKEN not configured in environment variables.");
-    return { sent: false, reason: "Missing credentials" };
-  }
-
-  try {
-    const userData = {
-      client_user_agent: userAgent,
-    };
-
-    if (clientIp) userData.client_ip_address = clientIp;
-    if (email) userData.em = [hashSha256(email)];
-    if (phone) userData.ph = [hashPhone(phone)];
-    if (name) {
-      const parts = name.trim().split(/\s+/);
-      userData.fn = [hashSha256(parts[0])];
-      if (parts.length > 1) {
-        userData.ln = [hashSha256(parts.slice(1).join(" "))];
-      }
-    }
-    if (typeof fbp === "string" && fbp.length <= 200) userData.fbp = fbp;
-    if (typeof fbc === "string" && fbc.length <= 500) userData.fbc = fbc;
-
-    const payload = {
-      data: [
-        {
-          event_name: "Lead",
-          event_time: Math.floor(Date.now() / 1000),
-          event_id: eventId,
-          action_source: "website",
-          event_source_url: sourceUrl || "https://www.zyradigitals.com/contact",
-          user_data: userData,
-        },
-      ],
-    };
-
-    if (process.env.META_TEST_EVENT_CODE) {
-      payload.test_event_code = process.env.META_TEST_EVENT_CODE;
-      console.log(`[Meta CAPI] Using META_TEST_EVENT_CODE: ${process.env.META_TEST_EVENT_CODE}`);
-    }
-
-    const metaResponse = await fetch(
-      `https://graph.facebook.com/v21.0/${pixelId}/events?access_token=${encodeURIComponent(accessToken)}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      }
-    );
-
-    const result = await metaResponse.json();
-    if (!metaResponse.ok) {
-      console.error("[Meta CAPI Error] Response:", JSON.stringify(result));
-      return { sent: false, error: result };
-    }
-
-    console.log("[Meta CAPI Success] Lead event received by Meta:", result);
-    return { sent: true, events_received: result.events_received };
-  } catch (err) {
-    console.error("[Meta CAPI Exception]:", err.message);
-    return { sent: false, error: err.message };
-  }
-}
 
 export default async function handler(req, res) {
   // Enable CORS
@@ -119,7 +28,7 @@ export default async function handler(req, res) {
     }
   }
 
-  const { name, phone, email, message, event_id, event_source_url, fbp, fbc } = body ?? {};
+  const { name, phone, email, message } = body ?? {};
   const timestamp = new Date().toISOString();
 
   console.log(`\n==================================================`);
@@ -248,23 +157,6 @@ export default async function handler(req, res) {
     const adminResult = await transporter.sendMail(adminMailOptions);
     const customerResult = await transporter.sendMail(customerMailOptions);
 
-    // Dispatch Server-side Lead Event to Meta Conversions API (CAPI)
-    const forwardedFor = req.headers["x-forwarded-for"];
-    const clientIp = forwardedFor ? forwardedFor.split(",")[0].trim() : undefined;
-    const userAgent = req.headers["user-agent"];
-
-    const capiResult = await sendMetaCapiLeadEvent({
-      name,
-      phone,
-      email,
-      eventId: event_id || `lead_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`,
-      sourceUrl: event_source_url || "https://www.zyradigitals.com/contact",
-      fbp,
-      fbc,
-      clientIp,
-      userAgent,
-    });
-
     return res.status(200).json({
       ok: true,
       messageId: adminResult.messageId,
@@ -272,14 +164,12 @@ export default async function handler(req, res) {
       adminRecipient: ADMIN_EMAIL,
       customerRecipient: email,
       timestamp,
-      metaCapi: capiResult,
       steps: [
         "1. Validated incoming lead inputs (Name, Phone, Email, Message)",
         `2. Connected to SMTP host ${SMTP_HOST}:${SMTP_PORT} via SSL/TLS`,
         `3. Verified SMTP authentication for ${SMTP_USER}`,
         `4. Admin lead notification dispatched to ${ADMIN_EMAIL} (MessageId: ${adminResult.messageId})`,
         `5. Customer confirmation receipt dispatched to ${email} (MessageId: ${customerResult.messageId})`,
-        `6. Meta CAPI Lead Event: ${capiResult.sent ? "Sent successfully" : (capiResult.reason || "Skipped/Failed")}`,
       ],
     });
   } catch (smtpError) {

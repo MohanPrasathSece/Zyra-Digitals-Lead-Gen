@@ -4,12 +4,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { toast } from "sonner";
 import { SITE } from "@/lib/site";
 
-const getCookie = (name: string): string | undefined => {
-  if (typeof document === "undefined") return undefined;
-  const match = document.cookie.match(new RegExp("(^|;\\s*)(" + name + ")=([^;]*)"));
-  return match ? decodeURIComponent(match[3]) : undefined;
-};
-
 export const SERVICE_OPTIONS = [
   "Website Development",
   "SEO Services",
@@ -106,9 +100,6 @@ const LeadForm = ({
 
     const timestamp = new Date().toISOString();
     const eventId = `lead_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
-    const fbp = getCookie("_fbp");
-    const fbc = getCookie("_fbc");
-    const eventSourceUrl = typeof window !== "undefined" ? window.location.href : "https://www.zyradigitals.com/contact";
 
     // 1. Log form submission movement in browser console
     console.group(`🚀 [Zyra Lead Pipeline] Form Submission Started (${timestamp})`);
@@ -134,10 +125,6 @@ const LeadForm = ({
           phone,
           email,
           message,
-          event_id: eventId,
-          event_source_url: eventSourceUrl,
-          fbp,
-          fbc,
         }),
       });
       const timerPromise = new Promise((resolve) => setTimeout(resolve, 1000));
@@ -167,7 +154,7 @@ const LeadForm = ({
       console.log("🆔 Message ID:", data?.messageId);
       console.groupEnd();
 
-      // Push generate_lead conversion event to Google Tag Manager dataLayer and Meta Pixel
+      // Push generate_lead conversion event to Google Tag Manager dataLayer
       if (typeof window !== "undefined") {
         const win = window as any;
         win.dataLayer = win.dataLayer || [];
@@ -177,11 +164,6 @@ const LeadForm = ({
           form_name: "contact_form",
           lead_type: "website_enquiry",
         });
-
-        // Trigger Meta Pixel client event with shared eventID for deduplication
-        if (typeof win.fbq === "function") {
-          win.fbq("track", "Lead", {}, { eventID: eventId });
-        }
       }
 
       if (formRef.current) formRef.current.reset();
