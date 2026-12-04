@@ -13,21 +13,21 @@ export const SERVICE_OPTIONS = [
 
 export const SERVICE_BUDGET_PACKAGES: Record<string, string[]> = {
   website: [
-    "Professional Website",
-    "Business Website",
-    "Corporate Website",
+    "Under ₹10,000",
+    "Under ₹15,000",
+    "Under ₹20,000",
     "Custom / Not Sure Yet",
   ],
   seo: [
-    "Starter SEO (Local SEO)",
-    "Growth SEO (Complete SEO)",
-    "Authority SEO (SEO + Lead Tracking)",
+    "Under ₹5,000",
+    "Under ₹10,000",
+    "Under ₹15,000",
     "Custom / Not Sure Yet",
   ],
   branding: [
-    "Starter Branding (Essential Logo)",
-    "Growth Branding (Brand Identity)",
-    "Complete Brand Suite (Full Brand System)",
+    "Under ₹5,000",
+    "Under ₹10,000",
+    "Under ₹15,000",
     "Custom / Not Sure Yet",
   ],
   multiple: [
@@ -95,7 +95,7 @@ const LeadForm = ({
     const message =
       `Business name: ${business || "-"}\n` +
       `Service required: ${chosenService}\n` +
-      `Selected Package: ${budget || "-"}\n\n` +
+      `Selected Budget: ${budget || "-"}\n\n` +
       `Project details: ${details || "-"}`;
 
     const timestamp = new Date().toISOString();
@@ -288,7 +288,7 @@ const LeadForm = ({
 
               <div>
                 <label className="block text-[13px] font-medium text-foreground mb-1.5">
-                  Preferred Package <span className="text-destructive">*</span>
+                  Your Budget <span className="text-destructive">*</span>
                 </label>
                 <select
                   value={budget}
@@ -301,7 +301,7 @@ const LeadForm = ({
                       : "bg-white border-gray-300 text-slate-900 focus:border-primary focus:ring-2 focus:ring-primary/20"
                   }`}
                 >
-                  <option value="">Select a package...</option>
+                  <option value="">Select your budget...</option>
                   {service &&
                     getBudgetPackagesForService(service).map((pkg) => (
                       <option key={pkg} value={pkg}>
@@ -311,7 +311,7 @@ const LeadForm = ({
                 </select>
                 {!service && (
                   <p className="mt-1 text-[11px] text-slate-500">
-                    Pick a service to see available packages.
+                    Pick a service to see budget options.
                   </p>
                 )}
               </div>

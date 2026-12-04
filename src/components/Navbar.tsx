@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { NAV_LINKS, type NavLink } from "@/lib/site";
@@ -25,6 +25,22 @@ const Navbar = () => {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!mobileOpen) {
+      document.body.style.overflow = "";
+      return;
+    }
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setOpenDropdown(null);
+  }, [location.pathname]);
 
   const isActive = (link: NavLink) => {
     const currentPath = location.pathname;
@@ -162,10 +178,13 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Simple in-flow mobile menu */}
+      {/* Scrollable mobile menu bounded inside viewport */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-border bg-card shadow-md">
-          <div className="container mx-auto px-4 py-3 sm:px-6">
+        <div
+          className="lg:hidden border-t border-border bg-card shadow-md overflow-y-auto overscroll-contain"
+          style={{ maxHeight: "calc(100dvh - 4rem)", WebkitOverflowScrolling: "touch" }}
+        >
+          <div className="container mx-auto px-4 pt-3 pb-8 sm:px-6">
             <div className="space-y-1">
               {NAV_LINKS.map((link) => {
                 const isExpanded = openDropdown === link.to;
@@ -199,7 +218,7 @@ const Navbar = () => {
                       )}
                     </div>
                     {link.children && isExpanded && (
-                      <div className="ml-4 rounded-xl border-l-2 border-primary/25 bg-blue-50/70 py-2 pl-3">
+                      <div className="ml-3 mb-2 max-h-[50dvh] overflow-y-auto overscroll-contain rounded-xl border-l-2 border-primary/25 bg-blue-50/70 py-2 pl-3 pr-2">
                         <p className="px-3 pb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
                           All services
                         </p>

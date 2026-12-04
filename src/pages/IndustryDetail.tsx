@@ -1,5 +1,5 @@
 import { useParams, Link, Navigate } from "react-router-dom";
-import { CheckCircle2, ArrowRight, BookOpen, Layers, Sparkles } from "lucide-react";
+import { CheckCircle2, ArrowRight, BookOpen, Layers, Sparkles, LayoutGrid } from "lucide-react";
 import FadeInView from "@/components/FadeInView";
 import PageBanner from "@/components/PageBanner";
 import CTASection from "@/components/CTASection";
@@ -67,16 +67,20 @@ const IndustryDetail = () => {
         badge="Industry"
       />
 
-      {/* Overview */}
-      <section className="py-20">
+      {/* Overview (no image on the right; structured What We Do panel instead) */}
+      <section className="py-16 sm:py-20 bg-white">
         <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-center max-w-5xl mx-auto">
-            <FadeInView>
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start max-w-6xl mx-auto">
+            <FadeInView className="lg:col-span-7">
               <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
                 <Icon size={26} className="text-primary" />
               </div>
-              <p className="text-base font-semibold text-primary uppercase tracking-wider mb-3">How We Help</p>
-              <h2 className="text-foreground mb-6">Websites that bring you more {industry.name.toLowerCase().replace(/s$/, "")} customers</h2>
+              <p className="text-xs sm:text-sm font-semibold text-primary uppercase tracking-wider mb-3">
+                How We Help
+              </p>
+              <h2 className="text-foreground mb-6">
+                Websites that bring you more {industry.name.toLowerCase().replace(/s$/, "")} customers
+              </h2>
               <p className="text-base text-muted leading-relaxed mb-5">{industry.description}</p>
               {detail?.overviewParagraphs.map((para) => (
                 <p key={para.slice(0, 32)} className="text-base text-muted leading-relaxed mb-4 last:mb-0">
@@ -84,22 +88,106 @@ const IndustryDetail = () => {
                 </p>
               ))}
             </FadeInView>
-            <FadeInView delay={0.15}>
-              <div className="rounded-2xl overflow-hidden shadow-medical-lg mb-6">
-                <img src={image} alt={`${industry.name} website design by Zyra Digitals`} className="w-full h-[300px] object-cover" />
-              </div>
-              <div className="rounded-2xl bg-primary-muted p-6 text-center">
-                <p className="text-3xl font-bold text-primary font-mono">{industry.statValue}</p>
-                <p className="text-sm text-muted mt-1">{industry.statLabel}</p>
+
+            <FadeInView delay={0.12} className="lg:col-span-5">
+              <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-6 sm:p-8 shadow-sm">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary mb-2">
+                  What We Do
+                </p>
+                <h3 className="text-lg sm:text-xl font-bold text-foreground mb-5">
+                  {detail?.rightCardTitle ?? `Built specifically for ${industry.name}`}
+                </h3>
+                <ul className="space-y-3.5 mb-6">
+                  {(detail?.rightCardPoints ?? industry.offerings.slice(0, 4)).map((point) => (
+                    <li key={point} className="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed">
+                      <CheckCircle2 size={17} className="text-primary mt-0.5 shrink-0" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="rounded-xl bg-primary-muted p-5 text-center border border-primary/15">
+                  <p className="text-2xl sm:text-3xl font-bold text-primary font-mono">{industry.statValue}</p>
+                  <p className="text-xs sm:text-sm text-muted mt-1">{industry.statLabel}</p>
+                </div>
               </div>
             </FadeInView>
           </div>
         </div>
       </section>
 
+      {/* Detailed How We Help & What We Build Steps */}
+      {detail?.howWeHelpSteps && detail.howWeHelpSteps.length > 0 && (
+        <section className="py-16 sm:py-20 bg-slate-50/70 border-y border-slate-200/70">
+          <div className="container mx-auto px-6 max-w-6xl">
+            <FadeInView>
+              <div className="max-w-3xl mx-auto text-center mb-12">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary mb-2">
+                  Our Execution Approach
+                </p>
+                <h2 className="text-foreground text-2xl sm:text-3xl font-bold mb-3">
+                  {detail.howWeHelpTitle}
+                </h2>
+                <p className="text-sm sm:text-base text-muted">
+                  A transparent breakdown of what we design, engineer and optimise for {industry.name.toLowerCase()}.
+                </p>
+              </div>
+            </FadeInView>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {detail.howWeHelpSteps.map((item, idx) => (
+                <FadeInView key={item.step} delay={idx * 0.08} className="h-full">
+                  <div className="h-full rounded-2xl bg-white p-6 sm:p-7 shadow-sm ring-1 ring-slate-200/80 flex flex-col">
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className="font-mono text-xs font-bold text-primary bg-primary/10 px-2.5 py-1 rounded-md">
+                        {item.step}
+                      </span>
+                      <h3 className="text-base sm:text-lg font-bold text-foreground">{item.title}</h3>
+                    </div>
+                    <p className="text-sm text-muted leading-relaxed mb-4 flex-1">
+                      {item.whatWeDo}
+                    </p>
+                    <div className="rounded-xl bg-blue-50/80 px-4 py-3 border border-blue-100">
+                      <p className="text-xs font-semibold text-primary">
+                        Outcome: <span className="font-medium text-slate-700">{item.outcome}</span>
+                      </p>
+                    </div>
+                  </div>
+                </FadeInView>
+              ))}
+            </div>
+
+            {detail.pagesWeBuild && detail.pagesWeBuild.length > 0 && (
+              <div className="mt-12 rounded-2xl bg-white p-6 sm:p-8 ring-1 ring-slate-200/80 shadow-sm">
+                <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary mb-1 flex items-center gap-1.5">
+                      <LayoutGrid size={14} /> Website Architecture
+                    </p>
+                    <h3 className="text-lg sm:text-xl font-bold text-foreground">
+                      {detail.pagesWeBuildTitle}
+                    </h3>
+                  </div>
+                  <Link to="/contact" className="text-xs sm:text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1">
+                    Discuss this blueprint <ArrowRight size={14} />
+                  </Link>
+                </div>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {detail.pagesWeBuild.map((pg) => (
+                    <div key={pg.name} className="rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200/70">
+                      <h4 className="text-sm font-bold text-foreground mb-1.5">{pg.name}</h4>
+                      <p className="text-xs text-muted leading-relaxed">{pg.purpose}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* Industry-specific challenges */}
       {detail?.challenges && detail.challenges.length > 0 && (
-        <section className="py-16 bg-blue-50/70 border-y border-slate-200/70">
+        <section className="py-16 bg-blue-50/70 border-b border-slate-200/70">
           <div className="container mx-auto px-6">
             <FadeInView>
               <div className="max-w-2xl mx-auto text-center mb-12">
