@@ -31,10 +31,10 @@ export const SERVICE_BUDGET_PACKAGES: Record<string, string[]> = {
     "Custom / Not Sure Yet",
   ],
   multiple: [
-    "Website + SEO Bundle",
-    "Website + Branding Bundle",
-    "Complete Digital Suite (Web + SEO + Branding)",
-    "Custom Requirement",
+    "Under ₹10,000",
+    "Under ₹20,000",
+    "Under ₹30,000",
+    "Custom / Not Sure Yet",
   ],
 };
 
