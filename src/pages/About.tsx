@@ -27,7 +27,7 @@ const capabilities = [
     icon: Handshake,
     title: "Branding & Logo Design",
     desc: "Logos, colours and brand assets that make your business look credible and memorable.",
-    to: "/web-design",
+    to: "/branding",
   },
 ];
 

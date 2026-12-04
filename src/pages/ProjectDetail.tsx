@@ -48,8 +48,46 @@ const ProjectDetail = () => {
 
   const categoryLabel = PROJECT_CATEGORY_LABELS[project.category] || project.category;
 
+  const getIndustryLinkForProject = () => {
+    const ind = project.industry.toLowerCase();
+    if (project.category === "Dental" && !ind.includes("education")) return { to: "/industries/dental-clinics", label: "Dental Clinics Web Design & SEO" };
+    if (ind.includes("education") || ind.includes("training")) return { to: "/industries/schools", label: "Schools & Training Institutes" };
+    if (project.category === "Healthcare" || ind.includes("clinic")) return { to: "/industries/hospitals-clinics", label: "Hospitals & Clinics Solutions" };
+    if (ind.includes("jewellery") || ind.includes("ecommerce") || project.category === "Ecommerce") return { to: "/industries/boutiques", label: "Boutiques & E-Commerce Stores" };
+    if (ind.includes("metal") || ind.includes("industrial")) return { to: "/industries/construction-companies", label: "Industrial & Construction Websites" };
+    return { to: "/industries", label: "Explore Industries We Serve" };
+  };
+
+  const getRelevantServicesForProject = () => {
+    const ind = project.industry.toLowerCase();
+    if (project.category === "Ecommerce") {
+      return [
+        { to: "/ecommerce-website-design", label: "Ecommerce Website Design" },
+        { to: "/web-design", label: "Website Design & Development" },
+        { to: "/website-speed-optimisation", label: "Website Speed Optimisation" },
+        { to: "/seo", label: "SEO Services" },
+      ];
+    }
+    if (ind.includes("saas") || ind.includes("tech") || ind.includes("ai")) {
+      return [
+        { to: "/mvp-development", label: "MVP & Web App Development" },
+        { to: "/ui-ux-design", label: "UI/UX Design" },
+        { to: "/web-design", label: "Website Design & Development" },
+        { to: "/seo", label: "SEO Services" },
+      ];
+    }
+    return [
+      { to: "/web-design", label: "Website Design & Development" },
+      { to: "/local-seo", label: "Local SEO Services" },
+      { to: "/seo", label: "Complete SEO Services" },
+      { to: "/branding", label: "Branding & Logo Design" },
+    ];
+  };
+
+  const relatedIndustryLink = getIndustryLinkForProject();
+  const relevantServices = getRelevantServicesForProject();
+
   const breadcrumbs = [
-    { name: "Home", path: "/" },
     { name: "Our Work", path: "/our-work" },
     { name: project.name, path: `/our-work/${project.slug}` },
   ];
@@ -431,19 +469,46 @@ const ProjectDetail = () => {
                 ))}
               </div>
 
-              {/* Technology Stack Badges */}
-              <div className="pt-6 border-t border-slate-100 flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-slate-500 uppercase mr-2">Technologies Used:</span>
-                {["React 18", "TypeScript", "Tailwind CSS", "Google Search Console", "Google Analytics 4", "Schema.org", "Cloudflare Edge CDN"].map(
-                  (tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-medium text-primary ring-1 ring-primary/20"
+              {/* Technology Stack & Related Services */}
+              <div className="pt-6 border-t border-slate-100 space-y-5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-bold text-slate-500 uppercase mr-2">Technologies Used:</span>
+                  {["React 18", "TypeScript", "Tailwind CSS", "Google Search Console", "Google Analytics 4", "Schema.org", "Cloudflare Edge CDN"].map(
+                    (tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-medium text-primary ring-1 ring-primary/20"
+                      >
+                        {tech}
+                      </span>
+                    )
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <span className="text-xs font-bold text-slate-500 uppercase mr-1">Related Services &amp; Industry:</span>
+                  <Link
+                    to={relatedIndustryLink.to}
+                    className="rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/15 transition-colors"
+                  >
+                    {relatedIndustryLink.label}
+                  </Link>
+                  {relevantServices.map((svc) => (
+                    <Link
+                      key={svc.to}
+                      to={svc.to}
+                      className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-primary transition-colors"
                     >
-                      {tech}
-                    </span>
-                  )
-                )}
+                      {svc.label}
+                    </Link>
+                  ))}
+                  <Link
+                    to="/blogs/local-seo-coimbatore-2026"
+                    className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-primary transition-colors"
+                  >
+                    Local SEO Guide
+                  </Link>
+                </div>
               </div>
             </div>
           </FadeInView>
@@ -466,7 +531,7 @@ const ProjectDetail = () => {
                   to="/our-work"
                   className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary/80 transition-colors"
                 >
-                  View All 15 Projects <ArrowRight size={16} />
+                  View All {PROJECTS.length} Projects <ArrowRight size={16} />
                 </Link>
               </div>
             </FadeInView>

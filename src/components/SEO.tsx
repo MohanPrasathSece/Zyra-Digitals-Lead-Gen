@@ -23,6 +23,14 @@ interface SEOProps {
   noindex?: boolean;
 }
 
+const normalizePath = (raw?: string): string => {
+  if (!raw) return "/";
+  const clean = raw.split("?")[0].split("#")[0].trim();
+  const withLeadingSlash = clean.startsWith("/") ? clean : `/${clean}`;
+  if (withLeadingSlash === "/") return "/";
+  return withLeadingSlash.replace(/\/+$/, "").toLowerCase();
+};
+
 const SEO = ({
   title,
   description,
@@ -36,8 +44,8 @@ const SEO = ({
 }: SEOProps) => {
   const siteName = SITE.name;
   const url = SITE.url;
-  const path = canonical ?? "/";
-  const canonicalUrl = `${url}${path}`;
+  const path = normalizePath(canonical);
+  const canonicalUrl = noindex && !canonical ? undefined : `${url}${path}`;
   // Allow absolute image URLs (e.g. per-article featured images) as well as
   // site-relative paths that resolve against the production domain.
   const selectedOgImage = ogImage ?? getPageOgImage(path);
@@ -55,7 +63,10 @@ const SEO = ({
 
   const extraNodes = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
   const breadcrumbNode = breadcrumbs
-    ? breadcrumbSchema([{ name: "Home", path: "/" }, ...breadcrumbs])
+    ? breadcrumbSchema([
+        { name: "Home", path: "/" },
+        ...breadcrumbs.filter((b) => normalizePath(b.path) !== "/"),
+      ])
     : null;
 
   const jsonLd = {
@@ -77,7 +88,7 @@ const SEO = ({
       <meta name="description" content={description} />
       <meta name="keywords" content={finalKeywords} />
       <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
-      <link rel="canonical" href={canonicalUrl} />
+      {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={ogType} />
@@ -85,7 +96,7 @@ const SEO = ({
       <meta property="og:locale" content="en_IN" />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
-      <meta property="og:url" content={canonicalUrl} />
+      {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
       <meta property="og:image" content={ogImageUrl} />
 
       {/* Twitter */}

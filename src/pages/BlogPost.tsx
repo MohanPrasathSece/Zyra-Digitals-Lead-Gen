@@ -203,16 +203,16 @@ const BlogPost = () => {
         </header>
 
         {/* Featured image */}
-        <div className="container mx-auto max-w-5xl px-6">
+        <div className="container mx-auto max-w-5xl px-5 sm:px-6 pt-8 sm:pt-10">
           <img
             src={post.image}
             alt={post.imageAlt}
-            className="-mt-8 aspect-[16/9] w-full rounded-2xl object-cover shadow-lg ring-1 ring-primary/10"
+            className="aspect-[16/9] w-full rounded-2xl object-cover shadow-lg ring-1 ring-primary/10"
           />
         </div>
 
         {/* Body */}
-        <div className="container mx-auto max-w-5xl px-6 py-12">
+        <div className="container mx-auto max-w-5xl px-5 sm:px-6 py-8 sm:py-12">
           <FadeInView>
             <div className="text-[16px]">
               {post.blocks.map((block, i) => (
@@ -227,6 +227,38 @@ const BlogPost = () => {
               <Link to="/blogs" className="inline-flex items-center gap-1.5 font-semibold text-primary hover:gap-2.5 transition-all">
                 <ArrowLeft size={14} /> Back to all articles
               </Link>
+            </div>
+
+            <div className="mt-8 rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200/80">
+              <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
+                Explore Services &amp; Industries
+              </p>
+              <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                <Link to="/web-design" className="rounded-lg bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200 hover:text-primary">
+                  Website Design
+                </Link>
+                <Link to="/seo" className="rounded-lg bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200 hover:text-primary">
+                  SEO Services
+                </Link>
+                <Link to="/local-seo" className="rounded-lg bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200 hover:text-primary">
+                  Local SEO
+                </Link>
+                <Link to="/industries/dental-clinics" className="rounded-lg bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200 hover:text-primary">
+                  Dental Clinics
+                </Link>
+                <Link to="/industries/restaurants" className="rounded-lg bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200 hover:text-primary">
+                  Restaurants &amp; Cafes
+                </Link>
+                <Link to="/industries/boutiques" className="rounded-lg bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200 hover:text-primary">
+                  Boutiques &amp; Fashion
+                </Link>
+                <Link to="/industries" className="rounded-lg bg-white px-3 py-1.5 text-primary ring-1 ring-primary/20 hover:bg-blue-50">
+                  All Industries
+                </Link>
+                <Link to="/our-work" className="rounded-lg bg-white px-3 py-1.5 text-primary ring-1 ring-primary/20 hover:bg-blue-50">
+                  Portfolio Case Studies
+                </Link>
+              </div>
             </div>
           </FadeInView>
         </div>

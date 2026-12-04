@@ -7,7 +7,6 @@ type LegalPageKey =
   | "terms-of-use"
   | "service-agreement"
   | "refund-policy"
-  | "refund-and-cancellation-policy"
   | "disclaimer"
   | "cookie-policy"
   | "accessibility";
@@ -459,9 +458,6 @@ const LEGAL_PAGES: Record<string, LegalPageData> = {
   },
 };
 
-// Aliases for alternate route names
-LEGAL_PAGES["refund-and-cancellation-policy"] = LEGAL_PAGES["refund-policy"];
-
 const LEGAL_TABS = [
   { key: "privacy-policy", label: "Privacy Policy", path: "/privacy-policy" },
   { key: "terms-of-use", label: "Terms of Use", path: "/terms-of-use" },
@@ -510,9 +506,7 @@ const LegalPage = () => {
           {/* Quick tab switcher for all legal pages */}
           <div className="mb-10 flex flex-wrap gap-2 border-b border-slate-200/70 pb-4">
             {LEGAL_TABS.map((tab) => {
-              const isActive =
-                pageKey === tab.key ||
-                (pageKey === "refund-and-cancellation-policy" && tab.key === "refund-policy");
+              const isActive = pageKey === tab.key;
               return (
                 <Link
                   key={tab.key}

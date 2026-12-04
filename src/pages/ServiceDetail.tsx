@@ -177,6 +177,57 @@ const ServiceDetail = () => {
                 </FadeInView>
               ))}
             </div>
+
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5 text-xs font-semibold">
+              {service.slug === "logo-design" && (
+                <Link
+                  to="/branding"
+                  className="rounded-lg bg-white px-3.5 py-2 text-primary ring-1 ring-primary/20 hover:bg-blue-50 transition-colors"
+                >
+                  Full Branding Packages
+                </Link>
+              )}
+              {service.slug === "mvp-development" && (
+                <>
+                  <Link
+                    to="/our-work/employee-management-saas"
+                    className="rounded-lg bg-white px-3.5 py-2 text-primary ring-1 ring-primary/20 hover:bg-blue-50 transition-colors"
+                  >
+                    Case Study: Employee Management SaaS
+                  </Link>
+                  <Link
+                    to="/our-work/big-bang-tech-solutions"
+                    className="rounded-lg bg-white px-3.5 py-2 text-primary ring-1 ring-primary/20 hover:bg-blue-50 transition-colors"
+                  >
+                    Case Study: Big Bang Tech Solutions
+                  </Link>
+                </>
+              )}
+              <Link
+                to="/web-design"
+                className="rounded-lg bg-white px-3.5 py-2 text-slate-700 ring-1 ring-slate-200 hover:text-primary hover:ring-primary/30 transition-colors"
+              >
+                Website Design Packages
+              </Link>
+              <Link
+                to="/industries"
+                className="rounded-lg bg-white px-3.5 py-2 text-slate-700 ring-1 ring-slate-200 hover:text-primary hover:ring-primary/30 transition-colors"
+              >
+                Industries We Serve
+              </Link>
+              <Link
+                to="/our-work"
+                className="rounded-lg bg-white px-3.5 py-2 text-slate-700 ring-1 ring-slate-200 hover:text-primary hover:ring-primary/30 transition-colors"
+              >
+                View Our Work
+              </Link>
+              <Link
+                to="/blogs/website-design-cost-coimbatore-2026"
+                className="rounded-lg bg-white px-3.5 py-2 text-slate-700 ring-1 ring-slate-200 hover:text-primary hover:ring-primary/30 transition-colors"
+              >
+                Website Cost Guide
+              </Link>
+            </div>
           </div>
         </section>
       )}

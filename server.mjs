@@ -26,10 +26,10 @@ app.use(cors({
 // Set proper MIME types and aggressive caching for static assets (Achieves 100/100 Lighthouse Speed)
 app.use(express.static(path.join(__dirname, "dist"), {
   maxAge: '365d',
-  // Do not auto-serve index.html for "/". Letting every HTML route fall through
-  // to the SPA handler below means the homepage also receives its route-specific
-  // server-rendered metadata and JSON-LD (readable by non-JavaScript crawlers).
+  // Do not auto-serve index.html for "/" or redirect directory paths like "/blogs" -> "/blogs/".
+  // Prerendered HTML files (e.g. dist/blogs.html) are served directly by the handler below.
   index: false,
+  redirect: false,
   setHeaders: (res, filePath) => {
     if (filePath.endsWith('.js')) {
       res.setHeader('Content-Type', 'application/javascript');
@@ -445,12 +445,17 @@ const SITEMAP_ROUTES = [
   ['', '1.0'],
   ['/web-design', '0.9'],
   ['/seo', '0.9'],
+  ['/branding', '0.9'],
   ['/about', '0.8'],
   ['/blogs', '0.8'],
   ['/our-work', '0.8'],
   ['/contact', '0.8'],
   ['/privacy-policy', '0.3'],
   ['/terms-of-use', '0.3'],
+  ['/service-agreement', '0.3'],
+  ['/refund-policy', '0.3'],
+  ['/disclaimer', '0.3'],
+  ['/cookie-policy', '0.3'],
   ['/accessibility', '0.3'],
   ['/industries', '0.7'],
   ['/industries/dental-clinics', '0.7'],
@@ -526,7 +531,8 @@ const SEO_MAP = {
   '/': { title: 'Zyra Digitals | Web Design, SEO & Branding Agency in Coimbatore', desc: 'Zyra Digitals is a web design, SEO and branding agency in Coimbatore. 100+ websites delivered. We build fast, high-converting websites that bring enquiries, calls and bookings. Free quote within 1 hour.' },
   '/web-design': { title: 'Website Design in Coimbatore | Web Design Company - Zyra Digitals', desc: 'Looking for professional website design in Coimbatore? Zyra Digitals builds fast, mobile-friendly websites that bring enquiries. 100+ websites delivered. Free quote within 1 hour.' },
   '/seo': { title: 'SEO Services in Coimbatore | Growth & Local SEO Packages - Zyra Digitals', desc: 'Three structured SEO plans - Starter, Growth and Authority - covering local SEO, technical SEO, content and conversion tracking. Working 100% online with clients worldwide.' },
-  '/industries': { title: 'Industries We Serve | Zyra Digitals', desc: 'Web design and SEO for dental clinics, interior designers, real estate and solar companies.' },
+  '/branding': { title: 'Branding & Logo Design in Coimbatore | Brand Identity Packages - Zyra Digitals', desc: 'Professional branding & logo design packages: Starter, Growth, and Complete Suite. 100% original concepts, vector source files and full commercial rights.' },
+  '/industries': { title: 'Industries We Serve | Zyra Digitals', desc: 'Web design and SEO for dental clinics, interior designers, real estate, solar companies, boutiques, restaurants and more.' },
   '/industries/dental-clinics': { title: 'Web Design & SEO for Dental Clinics | Zyra Digitals', desc: 'Patient-focused dental websites with online booking and local SEO that keep your appointment book full.' },
   '/industries/interior-designers': { title: 'Web Design & SEO for Interior Designers | Zyra Digitals', desc: 'Image-led portfolio websites that turn visitors into interior design consultation and quote requests.' },
   '/industries/real-estate': { title: 'Web Design & SEO for Real Estate | Zyra Digitals', desc: 'Property websites with smart search and strong enquiry capture that generate qualified buyers.' },
@@ -537,6 +543,10 @@ const SEO_MAP = {
   '/contact': { title: 'Contact Zyra Digitals | Get a Free Web Design & SEO Quote', desc: 'Get in touch with Zyra Digitals for web design, SEO and branding. Free quote within 1 hour.' },
   '/privacy-policy': { title: 'Privacy Policy | Zyra Digitals', desc: 'Learn what information Zyra Digitals collects through this website, how enquiries are used, and how to contact us about your information.' },
   '/terms-of-use': { title: 'Terms of Use | Zyra Digitals', desc: 'Terms for using the Zyra Digitals website and information about service proposals, project scope and third-party services.' },
+  '/service-agreement': { title: 'Service Agreement | Zyra Digitals', desc: 'Standard terms governing digital services, website design, SEO and branding projects undertaken by Zyra Digitals.' },
+  '/refund-policy': { title: 'Refund & Cancellation Policy | Zyra Digitals', desc: 'Terms governing advance payments, project cancellations, revision guidelines and refund eligibility for Zyra Digitals services.' },
+  '/disclaimer': { title: 'Disclaimer | Zyra Digitals', desc: 'Limitations regarding website content, search engine rankings, third-party integrations and digital business outcomes.' },
+  '/cookie-policy': { title: 'Cookie Policy | Zyra Digitals', desc: 'How Zyra Digitals uses cookies and web storage technologies and how you can manage your preferences.' },
   '/accessibility': { title: 'Accessibility | Zyra Digitals', desc: 'Zyra Digitals is working to make this website easier to use for everyone and welcomes reports about accessibility barriers.' },
 };
 
@@ -862,7 +872,12 @@ function buildSchemaGraph(route, title, description) {
   };
 }
 
-// SPA fallback: serve index.html for non-static routes, injecting SEO dynamically.
+// Permanent 301 redirects for legacy or alias URLs
+app.get('/portfolio', (req, res) => res.redirect(301, '/our-work'));
+app.get('/refund-and-cancellation-policy', (req, res) => res.redirect(301, '/refund-policy'));
+app.get('/projects/:slug', (req, res) => res.redirect(301, `/our-work/${req.params.slug}`));
+
+// SPA fallback: serve prerendered HTML when available, else inject SEO dynamically.
 app.get("*", async (req, res) => {
   try {
     // Canonicalise the URL: collapse trailing slashes and casing so that /seo/ and
@@ -873,6 +888,17 @@ app.get("*", async (req, res) => {
       const qIndex = req.originalUrl.indexOf('?');
       const query = qIndex === -1 ? '' : req.originalUrl.slice(qIndex);
       return res.redirect(301, normalized + query);
+    }
+
+    const prerenderedPath =
+      normalized === '/'
+        ? path.join(__dirname, 'dist', 'index.html')
+        : path.join(__dirname, 'dist', `${normalized.replace(/^\/+/, '')}.html`);
+    try {
+      const prerenderedHtml = await fs.readFile(prerenderedPath, 'utf-8');
+      return res.status(200).type('html').send(prerenderedHtml);
+    } catch {
+      // Fall back to dynamic injection if route wasn't prerendered
     }
 
     const indexPath = path.join(__dirname, "dist", "index.html");
