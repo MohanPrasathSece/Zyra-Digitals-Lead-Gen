@@ -142,7 +142,7 @@ const BlogPost = () => {
   if (!post) return <NotFound />;
 
   const path = `/blogs/${post.slug}`;
-  const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 4);
 
   return (
     <div>

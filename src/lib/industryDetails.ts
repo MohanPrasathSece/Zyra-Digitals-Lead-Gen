@@ -41,7 +41,7 @@ export const INDUSTRY_DETAILS: Record<string, IndustryDetailData> = {
       { to: "/seo-content-writing", label: "SEO Content Writing", note: "Clear, patient-friendly treatment guides" },
     ],
     relatedProjectSlugs: ["precision-root-canal", "orchid-dental", "happy-dental-agency"],
-    relatedBlogSlugs: ["local-seo-coimbatore-2026", "website-design-cost-coimbatore-2026"],
+    relatedBlogSlugs: ["dental-clinic-seo-google-search-2026", "rank-business-google-maps-coimbatore"],
     faqs: [
       {
         q: "Should each dental treatment have its own page?",
@@ -87,7 +87,7 @@ export const INDUSTRY_DETAILS: Record<string, IndustryDetailData> = {
       { to: "/branding", label: "Branding & Logo Design", note: "Refined visual identity that matches your studio aesthetic" },
     ],
     relatedProjectSlugs: ["xivi", "filizat-metals", "orchid-dental"],
-    relatedBlogSlugs: ["website-design-cost-coimbatore-2026", "local-seo-coimbatore-2026"],
+    relatedBlogSlugs: ["seo-for-interior-designers-2026", "generate-more-leads-business-website"],
     faqs: [
       {
         q: "How can we display high-resolution interior photos without slowing down the site?",
@@ -133,7 +133,7 @@ export const INDUSTRY_DETAILS: Record<string, IndustryDetailData> = {
       { to: "/seo-content-writing", label: "SEO Content Writing", note: "Clear locality guides and project descriptions" },
     ],
     relatedProjectSlugs: ["the-investor-office", "the-asset-office", "kpj-advocates"],
-    relatedBlogSlugs: ["local-seo-coimbatore-2026", "website-design-cost-coimbatore-2026"],
+    relatedBlogSlugs: ["real-estate-seo-leads-google-2026", "rank-business-google-maps-coimbatore"],
     faqs: [
       {
         q: "Can we showcase multiple ongoing and completed developments on one site?",
@@ -179,7 +179,7 @@ export const INDUSTRY_DETAILS: Record<string, IndustryDetailData> = {
       { to: "/website-redesign", label: "Website Redesign", note: "Modernise outdated installer sites for mobile users" },
     ],
     relatedProjectSlugs: ["filizat-metals", "skr-metal-suppliers", "apex-revops"],
-    relatedBlogSlugs: ["local-seo-coimbatore-2026", "seo-vs-aeo-vs-geo-2026"],
+    relatedBlogSlugs: ["solar-company-lead-generation-online-2026", "generate-more-leads-business-website"],
     faqs: [
       {
         q: "Should residential and commercial solar services be on separate pages?",

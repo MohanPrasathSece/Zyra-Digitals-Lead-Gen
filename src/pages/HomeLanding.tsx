@@ -439,7 +439,7 @@ const HomeLanding = () => (
             </Link>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
-            {BLOG_POSTS.map((post) => (
+            {BLOG_POSTS.slice(0, 3).map((post) => (
               <Link
                 key={post.slug}
                 to={`/blogs/${post.slug}`}
@@ -457,6 +457,23 @@ const HomeLanding = () => (
               </Link>
             ))}
           </div>
+
+          {BLOG_POSTS.length > 3 && (
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">
+                More Guides:
+              </span>
+              {BLOG_POSTS.slice(3).map((post) => (
+                <Link
+                  key={post.slug}
+                  to={`/blogs/${post.slug}`}
+                  className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200/80 hover:bg-blue-50 hover:text-primary transition-colors"
+                >
+                  {post.h1}
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>
