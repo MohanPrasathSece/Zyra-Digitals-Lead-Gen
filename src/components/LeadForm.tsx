@@ -188,34 +188,19 @@ const LeadForm = ({
     }
   };
 
-  return (
-    <section id={id} className={`py-16 sm:py-20 ${className}`}>
-      <div className="container mx-auto px-5 sm:px-6">
-        <div className="max-w-2xl mx-auto">
-          {!embedded && (
-            <div className="text-center mb-10">
-              {badge && (
-                <span className="inline-block rounded-full bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary mb-3">
-                  {badge}
-                </span>
-              )}
-              <h2 className="text-foreground mb-3">{title}</h2>
-              <p className="text-muted text-base">{subtitle}</p>
-            </div>
+  const card = (
+    <div className="bg-card rounded-2xl p-4 sm:p-8 md:p-10 shadow-medical ring-1 ring-primary/10">
+      {embedded && (
+        <div className="mb-6 sm:mb-8">
+          {badge && (
+            <span className="inline-block rounded-full bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary mb-2">
+              {badge}
+            </span>
           )}
-
-          <div className="bg-card rounded-2xl p-6 sm:p-10 shadow-medical ring-1 ring-primary/10">
-            {embedded && (
-              <div className="mb-8">
-                {badge && (
-                  <span className="inline-block rounded-full bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary mb-2">
-                    {badge}
-                  </span>
-                )}
-                <h3 className="text-2xl font-bold text-foreground mb-2">{title}</h3>
-                <p className="text-muted text-sm">{subtitle}</p>
-              </div>
-            )}
+          <h3 className="text-2xl font-bold text-foreground mb-2">{title}</h3>
+          <p className="text-muted text-sm">{subtitle}</p>
+        </div>
+      )}
 
             <form ref={formRef} onSubmit={handleSubmit} className="grid sm:grid-cols-2 gap-4">
               <div>
@@ -391,44 +376,72 @@ const LeadForm = ({
               </p>
             </form>
           </div>
+  );
+
+  const successDialog = (
+    <Dialog open={showSuccess} onOpenChange={setShowSuccess}>
+      <DialogContent className="w-[calc(100%-2.5rem)] max-w-md rounded-2xl text-center p-6 sm:p-8 bg-white border border-slate-200 shadow-2xl">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-1">
+            <CheckCircle2 className="w-8 h-8 text-emerald-600" />
+          </div>
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-extrabold text-center text-slate-900">Request Sent!</DialogTitle>
+            <DialogDescription className="text-center text-sm sm:text-base pt-2 text-slate-600 leading-relaxed">
+              Thank you! We've received your details and will get back to you within 1 hour - guaranteed - with your free audit and a proposal built to bring you more enquiries.
+            </DialogDescription>
+          </DialogHeader>
+          <button
+            onClick={() => setShowSuccess(false)}
+            className="mt-4 w-full sm:w-auto px-8 py-2.5 bg-primary text-primary-foreground font-semibold rounded-xl hover:brightness-110 active:scale-95 transition-all focus:outline-none shadow-md"
+          >
+            Continue
+          </button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+
+  if (embedded) {
+    return (
+      <div id={id} className={`w-full ${className}`}>
+        {card}
+        {successDialog}
+      </div>
+    );
+  }
+
+  return (
+    <section id={id} className={`py-14 sm:py-20 ${className}`}>
+      <div className="container mx-auto px-3 sm:px-6">
+        <div className="max-w-2xl mx-auto">
+          <div className="text-center mb-8 sm:mb-10 px-2">
+            {badge && (
+              <span className="inline-block rounded-full bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary mb-3">
+                {badge}
+              </span>
+            )}
+            <h2 className="text-foreground mb-3">{title}</h2>
+            <p className="text-muted text-base">{subtitle}</p>
+          </div>
+
+          {card}
 
           {/* Direct contact */}
-          {!embedded && (
-            <div className="mt-5 flex flex-col items-center justify-center gap-2 text-sm text-gray-700 sm:flex-row sm:gap-6">
-              <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-primary">
-                <Phone size={16} className="shrink-0 text-primary" />
-                <span>{SITE.whatsappLabel}</span>
-              </a>
-              <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-2 transition-colors hover:text-primary">
-                <Mail size={16} className="shrink-0 text-primary" />
-                <span>{SITE.email}</span>
-              </a>
-            </div>
-          )}
+          <div className="mt-5 flex flex-col items-center justify-center gap-2 text-sm text-gray-700 sm:flex-row sm:gap-6">
+            <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-primary">
+              <Phone size={16} className="shrink-0 text-primary" />
+              <span>{SITE.whatsappLabel}</span>
+            </a>
+            <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-2 transition-colors hover:text-primary">
+              <Mail size={16} className="shrink-0 text-primary" />
+              <span>{SITE.email}</span>
+            </a>
+          </div>
         </div>
       </div>
 
-      <Dialog open={showSuccess} onOpenChange={setShowSuccess}>
-        <DialogContent className="w-[calc(100%-2.5rem)] max-w-md rounded-2xl text-center p-6 sm:p-8 bg-white border border-slate-200 shadow-2xl">
-          <div className="flex flex-col items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-1">
-              <CheckCircle2 className="w-8 h-8 text-emerald-600" />
-            </div>
-            <DialogHeader>
-              <DialogTitle className="text-2xl font-extrabold text-center text-slate-900">Request Sent!</DialogTitle>
-              <DialogDescription className="text-center text-sm sm:text-base pt-2 text-slate-600 leading-relaxed">
-                Thank you! We've received your details and will get back to you within 1 hour - guaranteed - with your free audit and a proposal built to bring you more enquiries.
-              </DialogDescription>
-            </DialogHeader>
-            <button
-              onClick={() => setShowSuccess(false)}
-              className="mt-4 w-full sm:w-auto px-8 py-2.5 bg-primary text-primary-foreground font-semibold rounded-xl hover:brightness-110 active:scale-95 transition-all focus:outline-none shadow-md"
-            >
-              Continue
-            </button>
-          </div>
-        </DialogContent>
-      </Dialog>
+      {successDialog}
     </section>
   );
 };

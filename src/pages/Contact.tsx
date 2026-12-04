@@ -25,8 +25,8 @@ const Contact = () => {
         badge="Get In Touch"
       />
 
-      <section className="bg-blue-50/80 py-10 sm:py-14">
-        <div className="container mx-auto px-5 sm:px-6">
+      <section className="bg-blue-50/80 py-8 sm:py-14">
+        <div className="container mx-auto px-3 sm:px-6">
           <div className="mx-auto grid max-w-6xl items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)]">
             <LeadForm
               id="contact-form"
@@ -37,7 +37,7 @@ const Contact = () => {
             />
 
             <aside className="space-y-5">
-              <section className="rounded-2xl bg-card p-6 shadow-medical ring-1 ring-primary/10 sm:p-7">
+              <section className="rounded-2xl bg-card p-5 shadow-medical ring-1 ring-primary/10 sm:p-7">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Direct contact</p>
                 <h2 className="mt-2 text-xl font-bold text-foreground sm:text-2xl">Prefer to talk first?</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">

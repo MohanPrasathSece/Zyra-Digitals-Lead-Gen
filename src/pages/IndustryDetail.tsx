@@ -10,24 +10,9 @@ import { faqSchema, serviceSchema } from "@/lib/schema";
 import { getIndustry, INDUSTRIES } from "@/lib/site";
 import { getIndustryDetail } from "@/lib/industryDetails";
 import { getIndustryIcon } from "@/lib/industryIcons";
-import { PAGE_BANNERS } from "@/lib/banners";
+import { getIndustryImage } from "@/lib/industryImages";
 import { getProject } from "@/lib/projects";
 import { getPost } from "@/lib/blog";
-
-const INDUSTRY_BANNERS: Record<string, string> = {
-  "dental-clinics": PAGE_BANNERS.website,
-  "interior-designers": PAGE_BANNERS.work,
-  "real-estate": PAGE_BANNERS.work,
-  "solar-companies": PAGE_BANNERS.seo,
-  restaurants: PAGE_BANNERS.website,
-  "salons-spas": PAGE_BANNERS.website,
-  schools: PAGE_BANNERS.blog,
-  boutiques: PAGE_BANNERS.work,
-  "hospitals-clinics": PAGE_BANNERS.website,
-  "construction-companies": PAGE_BANNERS.work,
-  "travel-agencies": PAGE_BANNERS.blog,
-  "gyms-fitness": PAGE_BANNERS.seo,
-};
 
 const IndustryDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -38,7 +23,8 @@ const IndustryDetail = () => {
   }
 
   const Icon = getIndustryIcon(industry.slug);
-  const image = INDUSTRY_BANNERS[industry.slug] ?? PAGE_BANNERS.website;
+  const media = getIndustryImage(industry.slug);
+  const image = media.url;
   const detail = getIndustryDetail(industry.slug);
   const others = INDUSTRIES.filter((i) => i.slug !== industry.slug);
   const relatedProjects = (detail?.relatedProjectSlugs ?? [])
@@ -311,20 +297,31 @@ const IndustryDetail = () => {
           <div className="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {others.map((other, i) => {
               const OtherIcon = getIndustryIcon(other.slug);
+              const otherMedia = getIndustryImage(other.slug);
               return (
-                <FadeInView key={other.slug} delay={i * 0.1}>
+                <FadeInView key={other.slug} delay={(i % 3) * 0.08}>
                   <Link
                     to={`/industries/${other.slug}`}
-                    className="group block bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 h-full"
+                    className="group flex flex-col overflow-hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 h-full"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                      <OtherIcon size={22} className="text-primary" />
+                    <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                      <img
+                        src={otherMedia.url}
+                        alt={otherMedia.alt}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
                     </div>
-                    <h3 className="font-semibold text-foreground mb-2">{other.name}</h3>
-                    <p className="text-sm text-muted mb-4">{other.tagline}</p>
-                    <span className="inline-flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all">
-                      Learn more <ArrowRight size={16} />
-                    </span>
+                    <div className="p-6 flex-1 flex flex-col">
+                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
+                        <OtherIcon size={18} className="text-primary" />
+                      </div>
+                      <h3 className="font-semibold text-foreground mb-1.5 group-hover:text-primary transition-colors">{other.name}</h3>
+                      <p className="text-sm text-muted mb-4 flex-1">{other.tagline}</p>
+                      <span className="inline-flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all">
+                        Learn more <ArrowRight size={16} />
+                      </span>
+                    </div>
                   </Link>
                 </FadeInView>
               );
