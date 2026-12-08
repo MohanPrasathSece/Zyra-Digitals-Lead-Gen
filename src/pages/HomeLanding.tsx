@@ -10,8 +10,6 @@ import ProjectCard from "@/components/ProjectCard";
 import SEO from "@/components/SEO";
 import { faqSchema } from "@/lib/schema";
 import { PROJECTS } from "@/lib/projects";
-import { BLOG_POSTS, formatDate } from "@/lib/blog";
-import { FOOTER_INDUSTRIES, FOOTER_LOCATIONS } from "@/lib/site";
 
 const services = [
   {
@@ -372,111 +370,6 @@ const HomeLanding = () => (
     </section>
 
     <GoogleReviews />
-
-    {/* Industries, Locations & Practical Guides (Internal Linking Hub) */}
-    <section className="bg-blue-50/60 py-16 sm:py-20 border-t border-slate-200/70">
-      <div className="container mx-auto px-5 sm:px-6 max-w-6xl space-y-14">
-        <div className="grid lg:grid-cols-2 gap-10">
-          <div className="rounded-2xl bg-white p-6 sm:p-8 shadow-medical ring-1 ring-primary/10">
-            <div className="flex items-center justify-between gap-3 mb-4">
-              <h2 className="text-xl sm:text-2xl font-bold text-foreground">Industries We Serve</h2>
-              <Link to="/industries" className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1 shrink-0">
-                All Industries <ArrowRight size={13} />
-              </Link>
-            </div>
-            <p className="text-sm text-muted mb-5">
-              Dedicated website and SEO structures tailored for local clinics, retail stores, hospitality, engineering and service businesses.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {FOOTER_INDUSTRIES.slice(0, -1).map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200/80 hover:bg-blue-50 hover:text-primary transition-colors"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-2xl bg-white p-6 sm:p-8 shadow-medical ring-1 ring-primary/10">
-            <div className="flex items-center justify-between gap-3 mb-4">
-              <h2 className="text-xl sm:text-2xl font-bold text-foreground">Cities &amp; Regions Served</h2>
-              <Link to="/locations" className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1 shrink-0">
-                All Locations <ArrowRight size={13} />
-              </Link>
-            </div>
-            <p className="text-sm text-muted mb-5">
-              Based in Coimbatore and delivering complete website and SEO projects online across Tamil Nadu, Kerala, India and worldwide.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {FOOTER_LOCATIONS.slice(0, -1).map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200/80 hover:bg-blue-50 hover:text-primary transition-colors"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary mb-2">
-                Insights &amp; Guides
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-                Latest Articles on Web Design &amp; SEO
-              </h2>
-            </div>
-            <Link to="/blogs" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
-              View All Articles <ArrowRight size={15} />
-            </Link>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {BLOG_POSTS.slice(0, 3).map((post) => (
-              <Link
-                key={post.slug}
-                to={`/blogs/${post.slug}`}
-                className="group flex flex-col rounded-2xl bg-white p-6 shadow-medical ring-1 ring-primary/10 transition-all hover:-translate-y-1"
-              >
-                <span className="text-[11px] font-bold uppercase tracking-wider text-primary">
-                  {post.category} • {formatDate(post.datePublished)}
-                </span>
-                <h3 className="mt-2 text-base font-bold text-foreground group-hover:text-primary transition-colors leading-snug flex-1">
-                  {post.h1}
-                </h3>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
-                  Read guide <ArrowRight size={14} />
-                </span>
-              </Link>
-            ))}
-          </div>
-
-          {BLOG_POSTS.length > 3 && (
-            <div className="mt-6 flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">
-                More Guides:
-              </span>
-              {BLOG_POSTS.slice(3).map((post) => (
-                <Link
-                  key={post.slug}
-                  to={`/blogs/${post.slug}`}
-                  className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200/80 hover:bg-blue-50 hover:text-primary transition-colors"
-                >
-                  {post.h1}
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
 
     <HomeFAQ />
 
