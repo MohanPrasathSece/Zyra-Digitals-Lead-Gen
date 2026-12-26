@@ -20,6 +20,7 @@ import SEO from "@/components/SEO";
 import { blogCollectionSchema } from "@/lib/schema";
 import { BLOG_POSTS, formatDate, readingTime, type BlogPost } from "@/lib/blog";
 import { PAGE_BANNERS } from "@/lib/banners";
+import { SITE } from "@/lib/site";
 
 const POSTS_PER_PAGE = 9;
 
@@ -232,6 +233,9 @@ const Blogs = () => {
               <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
                 Straightforward answers for business owners
               </h2>
+              <p className="mt-1 text-xs font-medium text-slate-600 sm:text-sm">
+                Written by {SITE.founderName} — Web Design &amp; SEO Specialist
+              </p>
             </div>
 
             <div className="w-full lg:max-w-md">
@@ -542,10 +546,10 @@ const Blogs = () => {
                           src={post.image}
                           alt={post.imageAlt}
                           loading="lazy"
-                          className="h-14 w-20 shrink-0 rounded-lg object-cover ring-1 ring-slate-200/80"
+                          className="aspect-[16/9] w-24 shrink-0 rounded-lg object-cover ring-1 ring-slate-200/80"
                         />
                       ) : (
-                        <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-primary/60 ring-1 ring-slate-200/80">
+                        <div className="flex aspect-[16/9] w-24 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-primary/60 ring-1 ring-slate-200/80">
                           <ImageIcon size={16} />
                         </div>
                       )}

@@ -21,6 +21,7 @@ import CTASection from "@/components/CTASection";
 import SEO from "@/components/SEO";
 import NotFound from "@/pages/NotFound";
 import { articleSchema, faqSchema, SITE_URL } from "@/lib/schema";
+import { SITE } from "@/lib/site";
 import {
   extractPostFaqs,
   extractPostToc,
@@ -244,7 +245,11 @@ const BlogPost = () => {
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/80">
               <span className="inline-flex items-center gap-1.5">
-                <User size={14} className="text-white/70" /> By the Zyra Digitals team
+                <User size={14} className="text-white/70" /> By{" "}
+                <Link to="/about" className="font-semibold text-white hover:underline">
+                  {SITE.founderName}
+                </Link>{" "}
+                <span className="text-white/65">• Web Design &amp; SEO Specialist</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CalendarDays size={14} className="text-white/70" /> Published {formatDate(post.datePublished)}
@@ -340,8 +345,37 @@ const BlogPost = () => {
                 </div>
               </div>
 
+              {/* Author Bio Card */}
+              <div className="mt-8 flex flex-col gap-4 rounded-2xl bg-blue-50/70 p-5 ring-1 ring-primary/15 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white shadow-sm">
+                    MP
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+                      Written By
+                    </p>
+                    <p className="text-base font-bold text-foreground">
+                      {SITE.founderName}
+                    </p>
+                    <p className="text-xs font-semibold text-slate-600">
+                      Founder, Web Design &amp; SEO Specialist at {SITE.name}
+                    </p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+                      Working directly with business owners on fast websites, technical SEO, and practical conversion growth in Coimbatore and worldwide.
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  to="/about"
+                  className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl bg-white px-4 py-2 text-xs font-semibold text-primary ring-1 ring-primary/20 hover:bg-blue-50 sm:self-center"
+                >
+                  About Author <ArrowRight size={13} />
+                </Link>
+              </div>
+
               {/* Contextually Matched Services, Industries & Case Studies */}
-              <div className="mt-8 rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200/80">
+              <div className="mt-6 rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200/80">
                 <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
                   Related Services &amp; Work
                 </p>
@@ -416,23 +450,34 @@ const BlogPost = () => {
         <section className="bg-blue-50/80 py-14">
           <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
             <h2 className="mb-8 text-center text-2xl font-bold text-foreground">Continue reading</h2>
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {related.map((p) => (
                 <Link
                   key={p.slug}
                   to={`/blogs/${p.slug}`}
-                  className="flex gap-4 rounded-2xl bg-card p-5 shadow-medical ring-1 ring-primary/10 transition-transform hover:-translate-y-1"
+                  className="group flex flex-col overflow-hidden rounded-2xl bg-card shadow-medical ring-1 ring-primary/10 transition-transform hover:-translate-y-1"
                 >
-                  {p.image ? (
-                    <img src={p.image} alt={p.imageAlt} loading="lazy" className="h-20 w-28 shrink-0 rounded-xl object-cover" />
-                  ) : (
-                    <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-primary/60 ring-1 ring-blue-100">
-                      <ImageIcon size={20} />
-                    </div>
-                  )}
-                  <div>
-                    <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">{p.category}</p>
-                    <h3 className="text-sm font-bold leading-snug text-foreground">{p.h1}</h3>
+                  <div className="aspect-[16/9] w-full overflow-hidden bg-slate-100">
+                    {p.image ? (
+                      <img
+                        src={p.image}
+                        alt={p.imageAlt}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-blue-50 text-primary/60">
+                        <ImageIcon size={22} />
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col p-4">
+                    <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+                      {p.category}
+                    </p>
+                    <h3 className="text-sm font-bold leading-snug text-foreground group-hover:text-primary transition-colors">
+                      {p.h1}
+                    </h3>
                   </div>
                 </Link>
               ))}

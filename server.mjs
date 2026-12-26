@@ -300,10 +300,10 @@ Sitemap: ${BASE_URL}/sitemap.xml
 const BLOG_POSTS = [
   {
     slug: 'website-design-cost-coimbatore-2026',
-    title: 'How Much Does a Website Cost in Coimbatore in 2026? A Complete Business Guide',
-    seoTitle: 'Website Design Cost in Coimbatore (2026 Price Guide)',
-    desc: 'What does a website really cost in Coimbatore in 2026? See typical price ranges, what drives the cost, domain and hosting fees, and the questions to ask before you hire a website designer.',
-    date: '2026-11-24',
+    title: 'Website Design Cost in Coimbatore: 2026 Guide',
+    seoTitle: 'Website Design Cost in Coimbatore: 2026 Guide',
+    desc: 'This guide breaks down website design cost in Coimbatore in 2026, explains the gap between a low-cost template and a search-ready business site, and shows hidden recurring costs.',
+    date: '2026-12-26',
     image: 'https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=flat%20illustration%20of%20a%20website%20cost%20estimator%20dashboard%20with%20Indian%20rupee%20symbol%2C%20website%20wireframe%2C%20bar%20chart%2C%20clean%20blue%20and%20white%20palette%2C%20professional%20editorial%20blog%20header%2C%20no%20text&image_size=landscape_16_9',
   },
   {

@@ -121,11 +121,11 @@ export const founderSchema = {
     "Mohan Prasath Zyra Digitals",
     "Mohan Prasath founder of Zyra Digitals",
   ],
-  jobTitle: "Founder",
+  jobTitle: "Founder, Web Design & SEO Specialist",
   worksFor: { "@id": ORG_ID },
   url: `${SITE_URL}/about#founder`,
   description:
-    "Mohan Prasath S is the founder of Zyra Digitals and works directly with clients on website design, development, SEO and branding projects.",
+    "Mohan Prasath S is the founder of Zyra Digitals and a specialist in website design, technical SEO, and lead-focused branding in Coimbatore.",
   knowsAbout,
   address: postalAddress,
   nationality: {
@@ -225,8 +225,8 @@ export const faqSchema = (faqs: { q: string; a: string }[]) => ({
 });
 
 /**
- * Article schema for blog posts. Author and publisher both point to the real
- * organisation entity - no invented authors or credentials.
+ * Article schema for blog posts. Author credits Mohan Prasath S as Web Design
+ * & SEO Specialist while Publisher points to Zyra Digitals.
  */
 export const articleSchema = ({
   headline,
@@ -250,7 +250,7 @@ export const articleSchema = ({
   image: [image || `${SITE_URL}/og/blog.jpg`],
   datePublished,
   dateModified,
-  author: { "@id": ORG_ID },
+  author: { "@id": FOUNDER_ID },
   publisher: { "@id": ORG_ID },
   isPartOf: { "@id": WEBSITE_ID },
   mainEntityOfPage: { "@id": `${SITE_URL}${path}#webpage` },
