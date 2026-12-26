@@ -8,14 +8,14 @@ export const blog11WebsiteDesignCoimbatore: BlogPost = {
   description:
     "Getting website visits without phone calls or WhatsApp enquiries? See the real reasons local business websites lose buyers on mobile and how to fix them cleanly.",
   keywords:
-    "website design company in Coimbatore, web development company in Coimbatore, business website design Coimbatore, custom web development Tamil Nadu, Coimbatore web designer",
+    "website design company in Coimbatore, web design company in Coimbatore, best web design company in Coimbatore, best web development company in Coimbatore, website designers in Coimbatore, custom web development Tamil Nadu",
   primaryKeyword: "website design company in Coimbatore",
   supportingKeywords: [
-    "web development company Coimbatore",
-    "custom business website Coimbatore",
-    "mobile friendly website design Coimbatore",
-    "best web design agency Coimbatore",
-    "lead generation website Coimbatore",
+    "web design company in Coimbatore",
+    "best web development company in Coimbatore",
+    "website designers in Coimbatore",
+    "web design company in Tamilnadu",
+    "website design packages",
   ],
   intent: "Problem-solving - Coimbatore business owners whose website looks fine yet brings few calls or enquiries.",
   category: "Web Design",

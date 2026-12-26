@@ -11,9 +11,9 @@ import { PAGE_BANNERS } from "@/lib/banners";
 const Services = () => (
   <div>
     <SEO
-      title="Our Services | Web Design, SEO & Branding - Zyra Digitals"
-      description="Explore every service Zyra Digitals offers - website design, SEO, logo design, ecommerce, maintenance and more. Coimbatore based, working online across India."
-      keywords="web design services Coimbatore, SEO services, logo design services, ecommerce website design, website maintenance, local SEO, UI UX design, MVP development"
+      title="Website Design, SEO & Digital Marketing Services | Zyra Digitals"
+      description="Explore custom website design packages, SEO packages, WordPress development services, ecommerce storefronts, MVP development, and B2B digital marketing in Coimbatore and India."
+      keywords="web design and development company, website design packages, seo packages india, wordpress development services, ecommerce web development services, mvp development services, b2b digital marketing services, digital marketing agency coimbatore, logo design company in coimbatore"
       canonical="/services"
       breadcrumbs={[{ name: "Services", path: "/services" }]}
     />
@@ -30,8 +30,7 @@ const Services = () => (
           <div className="max-w-3xl mx-auto text-center mb-12">
             <h2 className="text-foreground mb-4">Pick the help you need</h2>
             <p className="text-muted">
-              Each service below has its own page with what's included, how we work and the
-              questions clients ask most.
+              From custom website design packages and WordPress development services to monthly SEO packages, e-commerce stores, and SaaS MVP launches, each service page explains scope and FAQs clearly.
             </p>
           </div>
         </FadeInView>

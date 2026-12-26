@@ -17,14 +17,14 @@ export const LOCATION_PAGES: LocationPage[] = [
     slug: "website-design-coimbatore",
     city: "Coimbatore",
     region: "Tamil Nadu",
-    title: "Website Design in Coimbatore | Zyra Digitals",
+    title: "Website Design Company in Coimbatore | Web Development & SEO",
     metaDescription:
-      "Zyra Digitals is a Coimbatore-based agency building fast, mobile-friendly websites for local businesses. Free quote within 1 hour.",
-    h1: "Website Design in Coimbatore for Growing Local Businesses",
-    tagline: "A website that works as hard as your Coimbatore business does.",
+      "Looking for the best web design and development company in Coimbatore? Zyra Digitals builds fast, custom websites and SEO campaigns across Peelamedu, Saravanampatti & Tamil Nadu.",
+    h1: "Website Design & Development Company in Coimbatore",
+    tagline: "Custom web design, WordPress, e-commerce, and SEO built for growing Coimbatore businesses.",
     intro: [
-      "Coimbatore, often called the Manchester of South India, is home to one of the country's densest clusters of engineering, textile and pump manufacturing firms. Around the city you will also find dental and physiotherapy clinics, interior designers, educational institutes, restaurants and family-run retail shops. Most of these businesses now need a clean, mobile-friendly website that explains what they do, shows proof of their work and makes it easy for a customer to send an enquiry or call. Many still rely on just a Google listing or a social media page, which limits how many searches they can capture.",
-      "We are based in Malumichampatti, Coimbatore, but we work with clients the same way online as we would in person. Everything is delivered remotely: you share your requirements on a WhatsApp message or a video call, we send a fixed quote, and you review drafts through simple links. Replies are guaranteed within one hour during working hours, so questions never sit unanswered. Whether you are in Peelamedu, Saibaba Colony or a nearby industrial area, you get the same clear process.",
+      "Coimbatore, often called the Manchester of South India, is home to one of the country's densest clusters of engineering, textile and pump manufacturing firms alongside thriving IT corridors in Saravanampatti and Peelamedu. Around the city you will also find dental and physiotherapy clinics, interior designers, educational institutes, and retail brands. Most businesses now need a clean, mobile-friendly website built by experienced website designers in Coimbatore that explains what they do, shows proof of their work, and converts visitors into enquiries.",
+      "Based in Malumichampatti, Coimbatore, Zyra Digitals works as a custom web design and digital marketing company serving local businesses and SaaS startups across Tamil Nadu. Everything is delivered cleanly online: you share requirements over WhatsApp or video call, receive fixed website design packages in writing, and review live drafts without back-and-forth travel across Gandhipuram, RS Puram, or Peelamedu.",
     ],
     localFocus: [
       "Manufacturing and engineering firms",
@@ -65,7 +65,7 @@ export const LOCATION_PAGES: LocationPage[] = [
     tagline: "Websites for Tiruppur's garment and textile businesses.",
     intro: [
       "Tiruppur is the knitwear capital of India, and much of the city's business is built on garments. Exporters, hosiery and knitwear manufacturers, dyeing and printing units, fabric traders and apparel wholesalers all operate here, and most of their customers are other businesses rather than walk-in shoppers. These companies typically need a website that presents their product range, lists their credentials and makes it simple for a buyer to request a catalogue, send an enquiry or ask for a quotation. A credible online presence often decides whether a new buyer replies at all.",
-      "Zyra Digitals serves Tiruppur businesses entirely online from our base in Coimbatore. You do not need to travel or arrange a local office visit: we plan your website over WhatsApp and video calls, share the design as a live link, and keep revisions clear. Every enquiry we receive gets a reply within one hour, and pricing is fixed in writing before work starts. That way, a garment or textile business owner can stay focused on orders while the website gets built.",
+      "Zyra Digitals serves Tiruppur businesses online from our Coimbatore headquarters — combining web design company in Tamil Nadu engineering with digital marketing for manufacturers and B2B exporters. You do not need to travel or arrange a local office visit: we plan your website over WhatsApp and video calls, share the design as a live link, and keep revisions clear. Every enquiry we receive gets a reply within one hour, and pricing is fixed in writing before work starts. That way, a garment or textile business owner can stay focused on orders while the website and SEO get built.",
     ],
     localFocus: [
       "Textile and garment export enquiries",
@@ -181,14 +181,14 @@ export const LOCATION_PAGES: LocationPage[] = [
     slug: "website-design-chennai",
     city: "Chennai",
     region: "Tamil Nadu",
-    title: "Website Design in Chennai | Zyra Digitals",
+    title: "Website Design & SEO Company in Chennai | Zyra Digitals",
     metaDescription:
-      "Zyra Digitals, a Coimbatore-based agency, builds fast, mobile-friendly websites for Chennai businesses. Delivered online. Free quote within 1 hour.",
-    h1: "Website Design in Chennai, Delivered Remotely from Coimbatore",
-    tagline: "Chennai businesses deserve websites that load fast and convert.",
+      "Website design and SEO services in Chennai delivered from Tamil Nadu. Custom business sites, SaaS websites, and transparent monthly SEO packages for Chennai firms.",
+    h1: "Website Design & SEO Services in Chennai, Built in Tamil Nadu",
+    tagline: "Fast websites and results-focused SEO packages for Chennai businesses.",
     intro: [
-      "Chennai is a large, fast-moving market. The city's IT corridor along the Old Mahabalipuram Road is full of software companies and SaaS startups, while hospitals and clinics, restaurants and cloud kitchens, real estate builders and coaching institutes serve a huge population. Competition is high, and customers here search and compare online before they call. A slow or outdated website costs enquiries, so businesses need fast, mobile-friendly sites with clear service pages and an easy way to make contact.",
-      "Although we are based in Coimbatore, Zyra Digitals works with Chennai businesses completely online. You brief us over WhatsApp or a video call, review the design via a shareable link, and approve each stage remotely. Every enquiry you send gets a reply within one hour, and we confirm the full scope and a fixed price in writing before development starts. You get agency-quality work without the overhead of a local office.",
+      "Chennai is a large, fast-moving market. The city's IT corridor along OMR is full of SaaS companies and tech startups, while multi-specialty hospitals, builders, manufacturers, and e-commerce stores compete intensely on Google Search. Whether businesses search for custom web development or a dependable SEO agency in Chennai, slow templates and thin content cost real customer calls every week.",
+      "From our Coimbatore base, Zyra Digitals delivers complete website design, B2B digital marketing, and SEO services in Chennai remotely with 1-hour reply SLAs and fixed written scopes. You brief us over WhatsApp or video call, inspect live preview URLs, and get dedicated Tamil Nadu agency execution without inflated big-metro retainers.",
     ],
     localFocus: [
       "IT and software companies",

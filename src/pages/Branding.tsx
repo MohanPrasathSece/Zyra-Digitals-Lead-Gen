@@ -199,16 +199,16 @@ const Branding = () => {
   return (
     <div>
       <SEO
-        title="Branding & Logo Design in Coimbatore | Brand Identity Packages - Zyra Digitals"
-        description="Explore Zyra Digitals branding & logo design work for Career Upgrade, Happy Dental Agency & SKR Metal Suppliers, plus custom brand identity packages."
-        keywords="branding packages, logo design Coimbatore, brand identity design, logo design packages India, corporate branding, brand style guide, business logo design, logo designer Coimbatore"
+        title="Branding Agency & Logo Design Company in Coimbatore | Zyra Digitals"
+        description="Coimbatore branding company and logo design agency crafting custom logos, packaging systems, and corporate brand identities for Career Upgrade, Happy Dental Agency & SKR Metal Suppliers."
+        keywords="branding agency in coimbatore, branding company in coimbatore, logo design coimbatore, logo design company in coimbatore, logo designers in coimbatore, graphic design company in coimbatore, graphic designer in coimbatore, branding agency services, design companies in coimbatore, corporate branding india"
         canonical="/branding"
         breadcrumbs={[{ name: "Branding", path: "/branding" }]}
         schema={[
           serviceSchema({
             name: "Branding & Logo Design",
             description:
-              "Professional branding and logo design packages in Coimbatore and across India, including logo design, brand guidelines, stationery, and social media kits.",
+              "Branding agency services and custom logo design in Coimbatore and across India, including vector logos, brand guidelines, packaging systems, stationery, and social media kits.",
             serviceType: "Brand Identity Design",
             path: "/branding",
           }),

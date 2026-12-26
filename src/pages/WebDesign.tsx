@@ -103,16 +103,16 @@ const checklist = [
 const WebDesign = () => (
   <div>
     <SEO
-      title="Website Design in Coimbatore | Web Design Company"
-      description="Looking for professional website design in Coimbatore? Zyra Digitals builds fast, mobile-friendly websites that bring enquiries. 100+ websites delivered. Free quote within 1 hour."
-      keywords="website design in Coimbatore, website design company in Coimbatore, web design company Coimbatore, website designers in Coimbatore, web design agency in Coimbatore, business website design Coimbatore, affordable website design Coimbatore, custom website development Coimbatore, ecommerce website design Coimbatore, small business website design Coimbatore, website design packages"
+      title="Website Design Company in Coimbatore | Web Design Packages"
+      description="Looking for a reliable web design company in Coimbatore? Zyra Digitals delivers custom web design, WordPress development services, ecommerce storefronts, and SaaS builds across Tamil Nadu and India."
+      keywords="website design company in coimbatore, web design company in coimbatore, best web design company in coimbatore, best web development company in coimbatore, website designers in coimbatore, website developers in coimbatore, web design and development company, website design packages, website development packages, custom web design, web design company in tamilnadu, website designers india, ecommerce web development company, wordpress web design company"
       canonical="/web-design"
       breadcrumbs={[{ name: "Web Design", path: "/web-design" }]}
       schema={[
         serviceSchema({
           name: "Website Design & Development",
           description:
-            "Website design and development services for businesses in Coimbatore and across India, covering portfolio, business, e-commerce, SaaS and landing page websites built to generate enquiries.",
+            "Custom website design and development packages for businesses in Coimbatore, Tamil Nadu and across India, covering portfolio, corporate, WordPress, e-commerce, SaaS MVP and landing page websites.",
           serviceType: "Website design and development",
           path: "/web-design",
         }),
@@ -121,8 +121,8 @@ const WebDesign = () => (
     />
     <PageBanner
       image={PAGE_BANNERS.website}
-      title={<span className="sm:whitespace-nowrap">Website Design in Coimbatore</span>}
-      subtitle="Portfolio, business, e-commerce, SaaS and landing page websites - designed for businesses in Coimbatore and across India to turn visitors into enquiries."
+      title={<span className="sm:whitespace-nowrap">Website Design Company in Coimbatore</span>}
+      subtitle="Custom business, WordPress, e-commerce, SaaS and landing page websites - engineered by Coimbatore website designers for brands across Tamil Nadu and India."
       badge="Web Design & Development"
     />
 
@@ -213,7 +213,15 @@ const WebDesign = () => (
         </div>
 
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted">
-          Need a custom build, SaaS platform or multi-location website?{" "}
+          Looking for custom web development packages, a Shopify or custom ecommerce store,{" "}
+          <Link to="/wordpress-website-design" className="font-medium text-primary hover:underline">
+            WordPress development services
+          </Link>
+          , or an{" "}
+          <Link to="/mvp-development" className="font-medium text-primary hover:underline">
+            MVP SaaS product build
+          </Link>
+          ?{" "}
           <Link to="/contact" className="font-medium text-primary hover:underline">
             Talk to us
           </Link>{" "}

@@ -92,16 +92,16 @@ const seoProcess = [
 const Seo = () => (
   <div>
     <SEO
-      title="SEO Services in Coimbatore | Growth & Local SEO Packages - Zyra Digitals"
-      description="Three structured SEO plans - Starter, Growth and Authority - covering local SEO, technical SEO, content and conversion tracking. Working 100% online with clients worldwide."
-      keywords="SEO services, SEO packages, SEO retainers, local SEO, technical SEO, on-page SEO, Google ranking, SEO company Coimbatore, keyword research, SEO for small business, Google Business Profile optimisation, SEO retainer India"
+      title="SEO Company in Coimbatore & India | Affordable SEO Packages"
+      description="Result-focused SEO company in Coimbatore offering monthly SEO packages, local SEO, B2B digital marketing for manufacturers and SaaS, ecommerce SEO, and Chennai/India search growth."
+      keywords="seo company in coimbatore, seo services in coimbatore, best seo company in coimbatore, seo agency in coimbatore, seo packages, seo packages india, affordable seo services india, seo pricing, seo packages for small business, local seo packages, monthly seo packages, ecommerce seo packages, b2b digital marketing services, digital marketing for manufacturers, digital marketing for saas companies, seo company in chennai, seo services in chennai, digital marketing company in coimbatore"
       canonical="/seo"
       breadcrumbs={[{ name: "SEO Services", path: "/seo" }]}
       schema={[
         serviceSchema({
           name: "Search Engine Optimisation (SEO)",
           description:
-            "SEO services for businesses in Coimbatore and across India, including local SEO, on-page SEO, technical SEO, content optimisation and monthly reporting to improve Google visibility and enquiries.",
+            "SEO services and affordable monthly SEO packages for businesses in Coimbatore, Chennai and across India, covering local SEO, technical SEO, ecommerce SEO, SaaS marketing and B2B manufacturing growth.",
           serviceType: "Search engine optimisation",
           path: "/seo",
         }),
@@ -111,7 +111,7 @@ const Seo = () => (
     <PageBanner
       image={PAGE_BANNERS.seo}
       title={<span className="lg:whitespace-nowrap">SEO Packages Built Around Your Business Goals</span>}
-      subtitle="Three clear plans tailored to your market. Get found on Google by the customers already searching for your business, and turn that visibility into more enquiries and confirmed bookings."
+      subtitle="Transparent monthly SEO packages for small businesses, B2B manufacturers, SaaS teams, and multi-city brands across Coimbatore, Chennai, and India."
       badge="Search Engine Optimisation"
     />
 
@@ -201,11 +201,19 @@ const Seo = () => (
         </div>
 
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted">
-          Need something bigger, or SEO for multiple locations?{" "}
+          Looking for{" "}
+          <Link to="/local-seo" className="font-medium text-primary hover:underline">
+            local SEO packages
+          </Link>
+          , B2B digital marketing for manufacturers and SaaS companies, or dedicated{" "}
+          <Link to="/website-design-chennai" className="font-medium text-primary hover:underline">
+            SEO services in Chennai
+          </Link>{" "}
+          and Tamil Nadu?{" "}
           <Link to="/contact" className="font-medium text-primary hover:underline">
             Talk to us
           </Link>{" "}
-          and we'll build a custom plan.
+          and we'll build a custom SEO pricing plan.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">

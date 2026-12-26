@@ -18,12 +18,12 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "logo-design",
     name: "Logo Design",
-    title: "Logo Design in Coimbatore | Zyra Digitals",
+    title: "Logo Design Company in Coimbatore | Graphic & Brand Designers - Zyra Digitals",
     metaDescription:
-      "Professional logo design in Coimbatore with original concepts, multiple file formats and full ownership of your files. Free quote within 1 hour.",
+      "Custom logo design in Coimbatore from experienced graphic designers. Original vector logos, packaging-ready formats, and full commercial ownership. Free quote within 1 hour.",
     h1: "A Logo That Makes Your Brand Instantly Recognisable",
-    tagline: "Distinctive logos built around your business, not a template.",
-    primaryKeyword: "logo design in coimbatore",
+    tagline: "Distinctive logos from a custom Coimbatore graphic design & branding agency.",
+    primaryKeyword: "logo design company in coimbatore",
     intro: [
       "Most small businesses in Coimbatore start with a logo made in a hurry - a free template, a font scramble, or something a relative put together. It looks fine on a visiting card, then falls apart on a shop board, a website header or a WhatsApp profile. A weak logo quietly costs you credibility every time a customer compares you with a competitor who looks more established.",
       "Our logo design service fixes that at the source. We start by understanding what your business does and who it serves, then sketch original concepts rather than recycling a template. You receive a mark that stays clear and legible from a tiny favicon to a large signboard, along with the source files so you own the artwork outright.",
@@ -78,12 +78,12 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "ecommerce-website-design",
     name: "Ecommerce Website Design",
-    title: "Ecommerce Website Design in Coimbatore | Zyra Digitals",
+    title: "Ecommerce Website Development Company in Coimbatore | Shopify & Custom Stores",
     metaDescription:
-      "Online store design in Coimbatore with secure checkout, product pages and mobile-first layouts your customers can trust. Free quote within 1 hour.",
+      "Ecommerce web development company in Coimbatore building fast Shopify, WooCommerce, and custom D2C online stores with UPI checkout and ecommerce SEO packages.",
     h1: "An Online Store Built To Sell From The First Visit",
-    tagline: "Store design focused on fast browsing and frictionless checkout.",
-    primaryKeyword: "ecommerce website design in coimbatore",
+    tagline: "Ecommerce web development services focused on mobile speed, UPI checkout, and SEO.",
+    primaryKeyword: "ecommerce website development company in coimbatore",
     intro: [
       "Selling online in Coimbatore is no longer optional for many shops, but a poorly built store loses customers in the first few seconds. Slow product pages, a confusing cart or a checkout that fails on a phone sends buyers straight to a competitor. The problem is rarely the products - it is the experience around them.",
       "We build ecommerce websites around how people actually shop. Product categories are organised clearly, images load quickly, and the path from browsing to payment is kept short on both desktop and mobile. Payments, shipping options and stock management are set up to fit how your business runs, so you can add products and fulfil orders without wrestling with the platform.",
@@ -325,12 +325,12 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "local-seo",
     name: "Local SEO",
-    title: "Local SEO Services in Coimbatore | Zyra Digitals",
+    title: "Local SEO Services & Packages in Coimbatore | Zyra Digitals",
     metaDescription:
-      "Local SEO in Coimbatore that helps nearby customers find your business on Google Maps and search. Honest, steady work. Free quote within 1 hour.",
+      "Affordable local SEO packages in Coimbatore & India helping small businesses rank higher on Google Maps and organic search. Transparent monthly SEO pricing.",
     h1: "Get Found By Customers Searching In Your Area",
-    tagline: "Practical local SEO that helps nearby customers find you.",
-    primaryKeyword: "local seo in coimbatore",
+    tagline: "Practical local SEO packages that help nearby customers find and call you.",
+    primaryKeyword: "local seo packages",
     intro: [
       "When someone nearby searches for what you offer, Google shows only a small set of local businesses it trusts. If you are not in that set, the customer calls someone else. This is especially true for clinics, salons, studios, shops and service businesses, where almost every enquiry starts with a search that includes a place name.",
       "Local SEO is the steady work of making your business the obvious match for those searches. We focus on the things you can control - a complete Google Business Profile, clear pages that name the areas you serve, consistent business details and genuine reviews. It is gradual work rather than a switch, and we are honest about that from the start.",
@@ -505,12 +505,12 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "mvp-development",
     name: "MVP Development for Startups",
-    title: "MVP Development for Startups | Zyra Digitals",
+    title: "MVP Development Services & SaaS App Development Company | Zyra Digitals",
     metaDescription:
-      "MVP development for startups in Coimbatore, focused on launching your core idea fast and learning from real users. Free quote within 1 hour.",
+      "MVP development services and SaaS application development in Coimbatore helping startups launch validated web products fast without feature bloat.",
     h1: "Launch Your Core Idea With Only What You Need",
-    tagline: "A focused first version built to learn from real users.",
-    primaryKeyword: "mvp development for startups",
+    tagline: "Lean MVP app development and SaaS product engineering built to learn from real users.",
+    primaryKeyword: "mvp development services",
     intro: [
       "Early-stage founders often get stuck trying to build everything at once. The result is months of work, a large bill and a product that real users have not yet tried. An MVP takes the opposite approach: build the smallest version that lets real people test your core idea, so you can learn what works before spending far more.",
       "We build MVPs for startups by narrowing the idea down to the one journey that proves its value. That might be a simple booking flow, a sign-up and dashboard, or a single core feature, built cleanly enough that real users can rely on it. We are honest about what to leave out, because a lean first version is what lets you test, learn and improve.",
@@ -625,12 +625,12 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "wordpress-website-design",
     name: "WordPress Website Design",
-    title: "WordPress Website Design in Coimbatore | Zyra Digitals",
+    title: "WordPress Website Design Company in Coimbatore & India | Zyra Digitals",
     metaDescription:
-      "WordPress website design in Coimbatore that you can update yourself, with a clean build and a simple editing workflow. Free quote within 1 hour.",
+      "WordPress development services in Coimbatore and India. Clean custom WordPress websites, WooCommerce stores, transparent WordPress website design packages.",
     h1: "A WordPress Site You Can Update Without Help",
-    tagline: "A clean WordPress build designed around easy editing.",
-    primaryKeyword: "wordpress website design in coimbatore",
+    tagline: "Clean WordPress web design company builds engineered for speed and easy editing.",
+    primaryKeyword: "wordpress development services",
     intro: [
       "WordPress powers a large share of the web, and for good reason: it lets business owners update their own content without calling a developer for every small change. The catch is that many WordPress sites are built with so many themes and plugins that they become slow, fragile and confusing to edit, which defeats the whole point.",
       "We build WordPress sites that stay simple. The editing experience is set up so your pages are easy to change, the plugins are kept to a sensible minimum, and the structure is planned before anything is installed. You get the flexibility of WordPress without the usual mess, and editing your own pages stays genuinely straightforward.",
@@ -686,11 +686,11 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "seo-content-writing",
     name: "SEO Content Writing",
-    title: "SEO Content Writing in Coimbatore | Zyra Digitals",
+    title: "SEO Content Writing & B2B Content Marketing Agency | Zyra Digitals",
     metaDescription:
-      "SEO content writing in Coimbatore for pages and blogs that read well and answer real questions your customers search for. Free quote within 1 hour.",
+      "SEO content writing services in Coimbatore for B2B manufacturers, SaaS companies, and service brands. High-intent pages built to rank on Google and convert buyers.",
     h1: "Content That Answers What Your Customers Search For",
-    tagline: "Useful, clear writing built around how people actually search.",
+    tagline: "High-intent SEO copywriting for manufacturers, SaaS, and local service brands.",
     primaryKeyword: "seo content writing in coimbatore",
     intro: [
       "Good content does two jobs at once: it helps a real person understand something and it tells search engines clearly what a page is about. Content written only for search engines reads awkwardly and turns readers away, while content written with no thought for search simply goes unseen. The balance between the two is where the value lies.",

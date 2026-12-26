@@ -8,14 +8,14 @@ export const blog12SeoServicesCoimbatore: BlogPost = {
   description:
     "Tired of paying for ads while competitors take free clicks on Google? Discover the real SEO mistakes hiding your site from local buyers and how to fix them.",
   keywords:
-    "SEO services in Coimbatore, SEO company in Coimbatore, search engine optimization Coimbatore, Coimbatore SEO agency, organic lead generation Tamil Nadu",
+    "SEO services in Coimbatore, SEO company in Coimbatore, best SEO company in Coimbatore, SEO agency in Coimbatore, SEO packages India, B2B digital marketing services",
   primaryKeyword: "SEO services in Coimbatore",
   supportingKeywords: [
     "SEO company in Coimbatore",
-    "technical SEO Coimbatore",
-    "on-page SEO services Tamil Nadu",
-    "Coimbatore digital marketing SEO",
-    "B2B SEO agency Coimbatore",
+    "best SEO company in Coimbatore",
+    "SEO agency in Coimbatore",
+    "SEO packages India",
+    "B2B digital marketing services",
   ],
   intent: "Problem-solving - Coimbatore business owners frustrated that newer competitors outrank them on Google.",
   category: "SEO",

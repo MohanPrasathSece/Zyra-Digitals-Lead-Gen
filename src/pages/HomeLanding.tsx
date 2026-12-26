@@ -16,15 +16,15 @@ const services = [
     icon: Code2,
     title: "Website Design & Development",
     description:
-      "Get a professional, mobile-friendly website built to turn visitors into paying customers, more enquiries and more confirmed bookings.",
+      "As a web design and development company in Coimbatore, we build custom mobile-friendly websites built to turn visitors into enquiries and bookings.",
     to: "/web-design",
     action: "Explore Website Development",
   },
   {
     icon: Search,
-    title: "SEO Services",
+    title: "SEO & Digital Marketing Services",
     description:
-      "Appear on Google when customers search for what you sell to generate steady organic enquiries and qualified business leads.",
+      "Trusted SEO company in Coimbatore helping B2B firms, manufacturers, SaaS teams, and local businesses win qualified organic leads on Google.",
     to: "/seo",
     action: "Explore SEO Services",
   },
@@ -32,7 +32,7 @@ const services = [
     icon: Brush,
     title: "Branding & Logo Design",
     description:
-      "Give your business a credible, professional identity with memorable logo design, distinct brand colours and trusted visual styling.",
+      "Coimbatore branding agency creating custom logo design, brand identity guidelines, and visual systems that earn customer trust immediately.",
     to: "/branding",
     action: "Explore Branding Packages",
   },
@@ -117,9 +117,9 @@ const whyPoints = [
 const HomeLanding = () => (
   <div>
     <SEO
-      title="Web Design, SEO & Branding Agency in Coimbatore"
-      description="Zyra Digitals helps businesses grow online with professional website design and development, SEO and branding. Based in Coimbatore and working 100% online with clients worldwide."
-      keywords="web design company Coimbatore, website development, SEO agency, branding agency, business website design, local SEO, lead generation website, digital agency Tamil Nadu"
+      title="Website Design Company in Coimbatore | SEO & Branding Agency"
+      description="Zyra Digitals is a website design company and SEO agency in Coimbatore building custom business websites, B2B digital marketing, branding, and e-commerce stores across Tamil Nadu and India."
+      keywords="website design company in coimbatore, web design company in coimbatore, best web design company in coimbatore, seo company in coimbatore, digital marketing company in coimbatore, branding agency in coimbatore, logo design coimbatore, web design and development company, website designers in coimbatore, web design company in tamilnadu"
       canonical="/"
       schema={[faqSchema(generalFaqs)]}
     />
@@ -137,9 +137,9 @@ const HomeLanding = () => (
                 Get More Customers and Enquiries With a Better Website.
               </h1>
               <p className="mb-8 text-base text-blue-100 sm:text-lg sm:leading-8">
-                Zyra Digitals builds custom websites and runs targeted SEO campaigns that turn
-                visitors into paying clients. Based in Coimbatore, working 100% online with
-                businesses across India and internationally.
+                Zyra Digitals is a website design and digital marketing company in Coimbatore
+                building custom websites, e-commerce storefronts, and targeted SEO campaigns for B2B
+                manufacturers, clinics, SaaS startups, and growing brands across Tamil Nadu and India.
               </p>
               <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
                 <a
@@ -235,7 +235,7 @@ const HomeLanding = () => (
             </p>
             <h2 className="mb-4 text-foreground">Three Packages Built Around Your Business</h2>
             <p className="text-muted text-base sm:text-lg">
-              Every website is mobile-first, ultra-fast, and built to turn visitors into confirmed client enquiries.
+              Transparent website design packages built for fast mobile loading, clean code, and consistent enquiries.
             </p>
           </div>
         </FadeInView>

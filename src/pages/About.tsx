@@ -61,16 +61,16 @@ const principles = [
 const About = () => (
   <div>
     <SEO
-      title="About Zyra Digitals | Website Design & SEO Agency in Coimbatore"
-      description="Zyra Digitals is a creative digital agency in Coimbatore founded by Mohan Prasath S. We design and develop websites, run SEO and build brands for businesses across India."
-      keywords="about Zyra Digitals, website design agency Coimbatore, web design company Coimbatore, Mohan Prasath founder, digital agency Tamil Nadu"
+      title="About Zyra Digitals | Digital Marketing & Web Design Company in Coimbatore"
+      description="Zyra Digitals is a best web design company and digital marketing company in Coimbatore founded by Mohan Prasath S. We build fast websites, run SEO packages and craft logos across Tamil Nadu and India."
+      keywords="about Zyra Digitals, best web design company in Coimbatore, digital marketing company in Coimbatore, web design company in Coimbatore, Mohan Prasath founder, web design company in Tamilnadu"
       canonical="/about"
       breadcrumbs={[{ name: "About", path: "/about" }]}
     />
     <PageBanner
       image={PAGE_BANNERS.work}
       title="About Zyra Digitals"
-      subtitle="A creative digital agency in Coimbatore, helping businesses win more customers online."
+      subtitle="A web design and digital marketing company in Coimbatore helping businesses across Tamil Nadu and India grow organically."
       badge="Who We Are"
     />
 

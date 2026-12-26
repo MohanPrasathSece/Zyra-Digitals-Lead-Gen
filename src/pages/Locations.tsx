@@ -11,16 +11,16 @@ import { PAGE_BANNERS } from "@/lib/banners";
 const Locations = () => (
   <div>
     <SEO
-      title="Areas We Serve | Website Design Across Tamil Nadu & Kerala"
-      description="Zyra Digitals designs websites and runs SEO for businesses in Coimbatore, Tiruppur, Erode, Salem, Chennai and Kochi. Based in Coimbatore, working 100% online."
-      keywords="website design Coimbatore, website design Tiruppur, website design Erode, website design Salem, website design Chennai, website design Kochi, web design Tamil Nadu"
+      title="Areas We Serve | Web Design Company in Tamil Nadu & Kerala"
+      description="Zyra Digitals is a web design company in Tamil Nadu serving Coimbatore, Tiruppur, Erode, Salem, Chennai and Kochi with custom websites, ecommerce web development and SEO services."
+      keywords="web design company in Tamilnadu, website design Coimbatore, seo company in Chennai, website design Tiruppur, website design Erode, website design Salem, website design Kochi, website designers India"
       canonical="/locations"
       breadcrumbs={[{ name: "Locations", path: "/locations" }]}
     />
     <PageBanner
       image={PAGE_BANNERS.website}
       title="Areas We Serve"
-      subtitle="Based in Coimbatore, working 100% online with businesses across Tamil Nadu, Kerala and the rest of India."
+      subtitle="A web design company in Tamil Nadu based in Coimbatore, working 100% online across Chennai, Tiruppur, Erode, Salem, Kochi and India."
       badge="Locations"
     />
 

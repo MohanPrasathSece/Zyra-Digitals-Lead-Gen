@@ -8,14 +8,15 @@ export const blog4DentalClinicSeo: BlogPost = {
   description:
     "Complete dental clinic SEO playbook for 2026. Learn how dentists can capture high-value implant, root canal, aligner, and emergency bookings organically through Google Maps and search.",
   keywords:
-    "dental clinic SEO, dentist SEO marketing 2026, get more dental patients from Google, dental website design India, clinic Google Business Profile optimization",
+    "dental clinic SEO, seo services for dentists, dental seo company, dentist SEO marketing 2026, get more dental patients from Google, dental website design India, clinic Google Business Profile optimization",
   primaryKeyword: "dental clinic SEO",
   supportingKeywords: [
+    "seo services for dentists",
+    "dental seo company",
     "dentist Google Maps ranking",
     "dental clinic website conversion",
     "dental implant SEO keywords",
     "patient booking SEO strategy",
-    "dental reviews Google strategy",
   ],
   intent: "Commercial investigation - clinic owners and dentists looking to grow patient bookings organically.",
   category: "Healthcare SEO",
@@ -80,7 +81,7 @@ export const blog4DentalClinicSeo: BlogPost = {
     },
     {
       t: "p",
-      c: "One of the most damaging SEO mistakes on clinic websites — including practices we audit regularly — is bundling ten unrelated treatments onto a single bulleted `/services` page. Google cannot figure out whether you excel at endodontics, paediatric care, or prosthodontics when each service gets two vague sentences.",
+      c: "One of the most damaging SEO mistakes on clinic websites — including practices that later ask a dental SEO company for SEO services for dentists — is bundling ten unrelated treatments onto a single bulleted `/services` page. Google cannot figure out whether you excel at endodontics, paediatric care, or prosthodontics when each service gets two vague sentences.",
     },
     {
       t: "p",
