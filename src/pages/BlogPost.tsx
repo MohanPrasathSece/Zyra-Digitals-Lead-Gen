@@ -226,7 +226,7 @@ const BlogPost = () => {
         <header className="relative overflow-hidden py-12 sm:py-16">
           <img src={PAGE_BANNERS.blog} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-br from-blue-950/90 to-blue-800/75" />
-          <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
             <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs text-white/70">
               <Link to="/" className="hover:text-white transition-colors">Home</Link>
               <span>/</span>
@@ -256,8 +256,8 @@ const BlogPost = () => {
           </div>
         </header>
 
-        {/* Full-Width Body + Sticky Reader Sidebar */}
-        <div className="w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        {/* Body + Sticky Reader Sidebar with balanced side spacing */}
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12 py-8 sm:py-10">
           {/* Mobile collapsible Table of Contents */}
           {toc.length > 0 && (
             <details className="mb-6 rounded-2xl bg-slate-50/90 p-4 ring-1 ring-slate-200/80 lg:hidden">
@@ -414,7 +414,7 @@ const BlogPost = () => {
       {/* Dynamic Topic-Matched Related Articles */}
       {related.length > 0 && (
         <section className="bg-blue-50/80 py-14">
-          <div className="w-full px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
             <h2 className="mb-8 text-center text-2xl font-bold text-foreground">Continue reading</h2>
             <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
               {related.map((p) => (
