@@ -1,4 +1,4 @@
-import blog6Cover from "@/assets/blogs/covers/blog6.webp";
+import blog6Cover from "@/assets/blogs/covers/seo-for-interior-designers-projects.webp";
 import type { BlogPost } from "@/lib/blogTypes";
 
 export const blog6InteriorDesignersSeo: BlogPost = {

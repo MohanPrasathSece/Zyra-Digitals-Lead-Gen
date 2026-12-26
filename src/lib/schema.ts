@@ -239,7 +239,7 @@ export const articleSchema = ({
   headline: string;
   description: string;
   path: string;
-  image: string;
+  image?: string;
   datePublished: string;
   dateModified: string;
 }) => ({
@@ -247,7 +247,7 @@ export const articleSchema = ({
   "@id": `${SITE_URL}${path}#article`,
   headline,
   description,
-  image: [image],
+  image: [image || `${SITE_URL}/og/blog.jpg`],
   datePublished,
   dateModified,
   author: { "@id": ORG_ID },

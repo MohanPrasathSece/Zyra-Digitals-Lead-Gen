@@ -1,4 +1,4 @@
-import blog2Cover from "@/assets/blogs/covers/blog2.webp";
+import blog2Cover from "@/assets/blogs/covers/local-seo-coimbatore-business-guide.webp";
 import type { BlogPost } from "@/lib/blogTypes";
 
 export const blog2LocalSeoCoimbatore: BlogPost = {

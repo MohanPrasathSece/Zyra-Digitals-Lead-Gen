@@ -1,4 +1,4 @@
-import blog1Cover from "@/assets/blogs/covers/blog1.webp";
+import blog1Cover from "@/assets/blogs/covers/website-design-cost-coimbatore-2026.webp";
 import type { BlogPost } from "@/lib/blogTypes";
 
 export const blog1WebsiteDesignCostCoimbatore: BlogPost = {

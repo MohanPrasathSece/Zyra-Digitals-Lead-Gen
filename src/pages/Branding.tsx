@@ -525,6 +525,30 @@ const Branding = () => {
 
       <HomeFAQ items={brandingFaqs} heading="Branding & Logo Design - Frequently Asked Questions" />
 
+      <div className="bg-slate-50/70 py-8 border-t border-slate-200/70">
+        <div className="container mx-auto px-5 sm:px-6 flex flex-wrap items-center justify-center gap-2.5 text-xs font-semibold">
+          <span className="text-slate-500 uppercase tracking-wider mr-1">Helpful Guides:</span>
+          <Link
+            to="/blogs/branding-agency-coimbatore-guide"
+            className="rounded-lg bg-white px-3.5 py-2 text-primary ring-1 ring-primary/20 hover:bg-blue-50 transition-colors"
+          >
+            Fixing Inconsistent Branding &amp; Trust
+          </Link>
+          <Link
+            to="/blogs/logo-design-coimbatore-business-guide"
+            className="rounded-lg bg-white px-3.5 py-2 text-slate-700 ring-1 ring-slate-200 hover:text-primary transition-colors"
+          >
+            Why Cheap App Logos Break in Print
+          </Link>
+          <Link
+            to="/logo-design"
+            className="rounded-lg bg-white px-3.5 py-2 text-slate-700 ring-1 ring-slate-200 hover:text-primary transition-colors"
+          >
+            Logo Design Packages
+          </Link>
+        </div>
+      </div>
+
       <CTASection
         title="Ready to build a memorable brand identity?"
         subtitle="Talk directly with our branding specialists. Free consultation and guaranteed 1-hour proposal."

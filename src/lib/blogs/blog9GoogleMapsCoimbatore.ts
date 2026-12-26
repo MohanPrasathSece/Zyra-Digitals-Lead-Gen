@@ -1,4 +1,4 @@
-import blog9Cover from "@/assets/blogs/covers/blog9.webp";
+import blog9Cover from "@/assets/blogs/covers/rank-business-google-maps-coimbatore.webp";
 import type { BlogPost } from "@/lib/blogTypes";
 
 export const blog9GoogleMapsCoimbatore: BlogPost = {

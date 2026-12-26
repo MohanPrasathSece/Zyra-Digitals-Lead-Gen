@@ -207,6 +207,27 @@ const Seo = () => (
           </Link>{" "}
           and we'll build a custom plan.
         </p>
+
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">
+          <Link
+            to="/blogs/seo-services-coimbatore-business-guide"
+            className="rounded-lg bg-blue-50 px-3.5 py-2 text-primary ring-1 ring-primary/20 hover:bg-blue-100/70 transition-colors"
+          >
+            Guide: Why Competitors Rank Above You on Google
+          </Link>
+          <Link
+            to="/blogs/local-seo-coimbatore-2026"
+            className="rounded-lg bg-slate-50 px-3.5 py-2 text-slate-700 ring-1 ring-slate-200 hover:text-primary transition-colors"
+          >
+            Local SEO Playbook
+          </Link>
+          <Link
+            to="/blogs/rank-business-google-maps-coimbatore"
+            className="rounded-lg bg-slate-50 px-3.5 py-2 text-slate-700 ring-1 ring-slate-200 hover:text-primary transition-colors"
+          >
+            Google Maps Ranking Guide
+          </Link>
+        </div>
       </div>
     </section>
 

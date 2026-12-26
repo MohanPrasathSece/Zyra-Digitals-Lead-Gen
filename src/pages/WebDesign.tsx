@@ -301,12 +301,24 @@ const WebDesign = () => (
           ))}
         </div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/our-work"
             className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary/30 bg-white px-7 py-3.5 font-semibold text-primary transition-all duration-200 hover:bg-primary/5 active:scale-95 shadow-sm"
           >
             View All Website Projects <ArrowRight size={18} />
+          </Link>
+          <Link
+            to="/blogs/website-design-company-coimbatore-guide"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3.5 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 hover:text-primary transition-colors shadow-sm"
+          >
+            Why Sites Get Zero Calls
+          </Link>
+          <Link
+            to="/blogs/website-design-cost-coimbatore-2026"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-3.5 text-sm font-semibold text-slate-700 ring-1 ring-slate-200 hover:text-primary transition-colors shadow-sm"
+          >
+            Website Cost Guide
           </Link>
         </div>
       </div>

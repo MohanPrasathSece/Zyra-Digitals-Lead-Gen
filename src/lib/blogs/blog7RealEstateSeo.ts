@@ -1,4 +1,4 @@
-import blog7Cover from "@/assets/blogs/covers/blog7.webp";
+import blog7Cover from "@/assets/blogs/covers/real-estate-seo-property-leads.webp";
 import type { BlogPost } from "@/lib/blogTypes";
 
 export const blog7RealEstateSeo: BlogPost = {

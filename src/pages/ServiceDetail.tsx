@@ -8,6 +8,7 @@ import HomeFAQ from "@/components/HomeFAQ";
 import SEO from "@/components/SEO";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { getServicePage } from "@/lib/services";
+import { getBlogForService } from "@/lib/blog";
 import { PAGE_BANNERS } from "@/lib/banners";
 
 const ServiceDetail = () => {
@@ -18,6 +19,7 @@ const ServiceDetail = () => {
     return <Navigate to="/services" replace />;
   }
 
+  const matchedBlog = getBlogForService(service.slug);
   const related = service.related
     .map((r) => getServicePage(r))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
@@ -221,6 +223,14 @@ const ServiceDetail = () => {
               >
                 View Our Work
               </Link>
+              {matchedBlog && (
+                <Link
+                  to={`/blogs/${matchedBlog.slug}`}
+                  className="rounded-lg bg-blue-50 px-3.5 py-2 text-primary ring-1 ring-primary/25 hover:bg-blue-100/70 transition-colors"
+                >
+                  Guide: {matchedBlog.h1}
+                </Link>
+              )}
               <Link
                 to="/blogs/website-design-cost-coimbatore-2026"
                 className="rounded-lg bg-white px-3.5 py-2 text-slate-700 ring-1 ring-slate-200 hover:text-primary hover:ring-primary/30 transition-colors"

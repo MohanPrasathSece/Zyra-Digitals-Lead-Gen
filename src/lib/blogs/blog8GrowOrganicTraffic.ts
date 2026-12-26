@@ -1,4 +1,4 @@
-import blog8Cover from "@/assets/blogs/covers/blog8.webp";
+import blog8Cover from "@/assets/blogs/covers/grow-organic-website-traffic-2026.webp";
 import type { BlogPost } from "@/lib/blogTypes";
 
 export const blog8GrowOrganicTraffic: BlogPost = {

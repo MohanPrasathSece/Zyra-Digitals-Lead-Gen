@@ -1,4 +1,4 @@
-import blog10Cover from "@/assets/blogs/covers/blog10.webp";
+import blog10Cover from "@/assets/blogs/covers/generate-more-leads-business-website.webp";
 import type { BlogPost } from "@/lib/blogTypes";
 
 export const blog10GenerateWebsiteLeads: BlogPost = {

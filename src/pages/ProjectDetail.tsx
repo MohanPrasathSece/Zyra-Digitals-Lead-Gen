@@ -84,8 +84,23 @@ const ProjectDetail = () => {
     ];
   };
 
+  const getRelevantBlogForProject = () => {
+    const ind = project.industry.toLowerCase();
+    if (project.category === "Dental" && !ind.includes("education")) {
+      return { to: "/blogs/dental-clinic-seo-google-search-2026", label: "Dental Clinic SEO Guide" };
+    }
+    if (project.category === "Ecommerce") {
+      return { to: "/blogs/ecommerce-website-design-coimbatore-guide", label: "E-Commerce Store Guide" };
+    }
+    if (ind.includes("saas") || ind.includes("tech") || ind.includes("ai")) {
+      return { to: "/blogs/mvp-development-company-coimbatore-guide", label: "MVP Product Launch Guide" };
+    }
+    return { to: "/blogs/local-seo-coimbatore-2026", label: "Local SEO Guide" };
+  };
+
   const relatedIndustryLink = getIndustryLinkForProject();
   const relevantServices = getRelevantServicesForProject();
+  const relevantBlog = getRelevantBlogForProject();
 
   const breadcrumbs = [
     { name: "Our Work", path: "/our-work" },
@@ -503,10 +518,10 @@ const ProjectDetail = () => {
                     </Link>
                   ))}
                   <Link
-                    to="/blogs/local-seo-coimbatore-2026"
+                    to={relevantBlog.to}
                     className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-primary transition-colors"
                   >
-                    Local SEO Guide
+                    {relevantBlog.label}
                   </Link>
                 </div>
               </div>

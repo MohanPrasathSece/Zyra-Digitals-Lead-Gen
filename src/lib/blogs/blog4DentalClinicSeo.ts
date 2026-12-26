@@ -1,4 +1,4 @@
-import blog4Cover from "@/assets/blogs/covers/blog4.webp";
+import blog4Cover from "@/assets/blogs/covers/dental-clinic-seo-patient-leads.webp";
 import type { BlogPost } from "@/lib/blogTypes";
 
 export const blog4DentalClinicSeo: BlogPost = {

@@ -22,7 +22,7 @@ export interface BlogPost {
   category: string;
   datePublished: string;
   dateModified: string;
-  image: string;
+  image?: string;
   imageAlt: string;
   blocks: BlogBlock[];
 }

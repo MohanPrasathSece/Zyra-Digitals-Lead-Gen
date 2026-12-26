@@ -1,4 +1,4 @@
-import blog3Cover from "@/assets/blogs/covers/blog3.webp";
+import blog3Cover from "@/assets/blogs/covers/seo-vs-aeo-vs-geo-ai-search.webp";
 import type { BlogPost } from "@/lib/blogTypes";
 
 export const blog3SeoVsAeoVsGeo: BlogPost = {

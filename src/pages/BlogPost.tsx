@@ -1,16 +1,36 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, CalendarDays, Clock, Info, RefreshCw, User } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarDays,
+  Check,
+  ChevronDown,
+  Clock,
+  Copy,
+  ImageIcon,
+  Info,
+  List,
+  RefreshCw,
+  Share2,
+  Sparkles,
+  User,
+} from "lucide-react";
 import FadeInView from "@/components/FadeInView";
 import CTASection from "@/components/CTASection";
 import SEO from "@/components/SEO";
 import NotFound from "@/pages/NotFound";
-import { articleSchema } from "@/lib/schema";
+import { articleSchema, faqSchema, SITE_URL } from "@/lib/schema";
 import {
-  BLOG_POSTS,
-  getPost,
+  extractPostFaqs,
+  extractPostToc,
   formatDate,
+  getContextualLinksForPost,
+  getPost,
+  getPostTopicGroup,
+  getRelatedPosts,
   readingTime,
+  toHeadingId,
   type BlogBlock,
 } from "@/lib/blog";
 import { PAGE_BANNERS } from "@/lib/banners";
@@ -54,19 +74,23 @@ const renderInline = (text: string): ReactNode[] => {
   return nodes;
 };
 
-const Block = ({ block }: { block: BlogBlock }) => {
+const Block = ({ block, headingId }: { block: BlogBlock; headingId?: string }) => {
   switch (block.t) {
     case "h2":
-      return <h2 className="mt-10 mb-4 text-2xl font-bold text-foreground">{block.c}</h2>;
+      return (
+        <h2 id={headingId} className="mt-10 mb-4 scroll-mt-24 text-2xl font-bold text-foreground">
+          {block.c}
+        </h2>
+      );
     case "h3":
       return <h3 className="mt-7 mb-3 text-lg font-semibold text-foreground">{block.c}</h3>;
     case "p":
-      return <p className="mb-5 leading-relaxed text-muted">{renderInline(block.c)}</p>;
+      return <p className="mb-5 leading-relaxed text-slate-800">{renderInline(block.c)}</p>;
     case "ul":
       return (
         <ul className="mb-6 space-y-2.5 pl-1">
           {block.items.map((item, i) => (
-            <li key={i} className="flex gap-3 leading-relaxed text-muted">
+            <li key={i} className="flex gap-3 leading-relaxed text-slate-800">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
               <span>{renderInline(item)}</span>
             </li>
@@ -77,7 +101,7 @@ const Block = ({ block }: { block: BlogBlock }) => {
       return (
         <ol className="mb-6 space-y-3">
           {block.items.map((item, i) => (
-            <li key={i} className="flex gap-3 leading-relaxed text-muted">
+            <li key={i} className="flex gap-3 leading-relaxed text-slate-800">
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
                 {i + 1}
               </span>
@@ -101,7 +125,7 @@ const Block = ({ block }: { block: BlogBlock }) => {
               {block.rows.map((row, i) => (
                 <tr key={i} className="border-t border-border">
                   {row.map((cell, j) => (
-                    <td key={j} className={`px-4 py-3 align-top ${j === 0 ? "font-medium text-foreground" : "text-muted"}`}>
+                    <td key={j} className={`px-4 py-3 align-top ${j === 0 ? "font-medium text-foreground" : "text-slate-800"}`}>
                       {renderInline(cell)}
                     </td>
                   ))}
@@ -115,7 +139,7 @@ const Block = ({ block }: { block: BlogBlock }) => {
       return (
         <div className="mb-6 flex gap-3 rounded-xl bg-blue-50/80 p-4 ring-1 ring-primary/10">
           <Info size={18} className="mt-0.5 shrink-0 text-primary" />
-          <p className="text-sm leading-relaxed text-muted">{block.c}</p>
+          <p className="text-sm leading-relaxed text-slate-800">{renderInline(block.c)}</p>
         </div>
       );
     case "cta":
@@ -137,12 +161,49 @@ const Block = ({ block }: { block: BlogBlock }) => {
 
 const BlogPost = () => {
   const { slug } = useParams();
+  const [copied, setCopied] = useState(false);
   const post = getPost(slug);
 
   if (!post) return <NotFound />;
 
   const path = `/blogs/${post.slug}`;
-  const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 4);
+  const fullUrl = `${SITE_URL}${path}`;
+  const related = getRelatedPosts(post, 4);
+  const toc = extractPostToc(post);
+  const faqs = extractPostFaqs(post);
+  const contextualLinks = getContextualLinksForPost(post);
+
+  const headingIds = new Map<string, number>();
+  const h2IdFor = (heading: string) => {
+    const base = toHeadingId(heading) || "section";
+    const count = (headingIds.get(base) || 0) + 1;
+    headingIds.set(base, count);
+    return count === 1 ? base : `${base}-${count}`;
+  };
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(fullUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(`${post.h1} - ${fullUrl}`)}`;
+
+  const schemas = [
+    articleSchema({
+      headline: post.h1,
+      description: post.description,
+      path,
+      image: post.image,
+      datePublished: post.datePublished,
+      dateModified: post.dateModified,
+    }),
+    ...(faqs.length > 0 ? [faqSchema(faqs)] : []),
+  ];
 
   return (
     <div>
@@ -157,14 +218,7 @@ const BlogPost = () => {
           { name: "Blog", path: "/blogs" },
           { name: post.h1, path },
         ]}
-        schema={articleSchema({
-          headline: post.h1,
-          description: post.description,
-          path,
-          image: post.image,
-          datePublished: post.datePublished,
-          dateModified: post.dateModified,
-        })}
+        schema={schemas}
       />
 
       {/* Article header */}
@@ -172,13 +226,13 @@ const BlogPost = () => {
         <header className="relative overflow-hidden py-12 sm:py-16">
           <img src={PAGE_BANNERS.blog} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-br from-blue-950/90 to-blue-800/75" />
-          <div className="container relative z-10 mx-auto max-w-5xl px-6">
+          <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs text-white/70">
               <Link to="/" className="hover:text-white transition-colors">Home</Link>
               <span>/</span>
               <Link to="/blogs" className="hover:text-white transition-colors">Blog</Link>
               <span>/</span>
-              <span className="text-white/90">{post.category}</span>
+              <span className="text-white/90">{getPostTopicGroup(post.category)}</span>
             </nav>
 
             <span className="mb-4 inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
@@ -202,81 +256,180 @@ const BlogPost = () => {
           </div>
         </header>
 
-        {/* Featured image */}
-        <div className="container mx-auto max-w-5xl px-5 sm:px-6 pt-8 sm:pt-10">
-          <img
-            src={post.image}
-            alt={post.imageAlt}
-            className="aspect-[16/9] w-full rounded-2xl object-cover shadow-lg ring-1 ring-primary/10"
-          />
-        </div>
+        {/* Full-Width Body + Sticky Reader Sidebar */}
+        <div className="w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+          {/* Mobile collapsible Table of Contents */}
+          {toc.length > 0 && (
+            <details className="mb-6 rounded-2xl bg-slate-50/90 p-4 ring-1 ring-slate-200/80 lg:hidden">
+              <summary className="flex cursor-pointer items-center justify-between text-sm font-bold text-foreground">
+                <span className="inline-flex items-center gap-2">
+                  <List size={15} className="text-primary" /> In This Guide
+                </span>
+                <ChevronDown size={16} className="text-slate-500" />
+              </summary>
+              <nav aria-label="Article table of contents" className="mt-3 border-t border-slate-200/80 pt-3">
+                <ol className="space-y-2 text-sm">
+                  {toc.map((item, idx) => (
+                    <li key={item.id}>
+                      <a
+                        href={`#${item.id}`}
+                        className="flex items-start gap-2 text-slate-700 hover:text-primary"
+                      >
+                        <span className="mt-0.5 font-mono text-xs font-bold text-primary/70">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span>{item.text}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            </details>
+          )}
 
-        {/* Body */}
-        <div className="container mx-auto max-w-5xl px-5 sm:px-6 py-8 sm:py-12">
-          <FadeInView>
-            <div className="text-[16px]">
-              {post.blocks.map((block, i) => (
-                <Block key={i} block={block} />
-              ))}
-            </div>
+          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_280px] xl:grid-cols-[minmax(0,1fr)_320px] xl:gap-8">
+            <FadeInView className="min-w-0">
+              {post.image && (
+                <div className="mb-8">
+                  <img
+                    src={post.image}
+                    alt={post.imageAlt}
+                    className="aspect-[16/9] w-full rounded-2xl object-cover shadow-lg ring-1 ring-primary/10"
+                  />
+                </div>
+              )}
 
-            <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-border pt-6 text-xs text-muted">
-              <span className="inline-flex items-center gap-1.5">
-                <RefreshCw size={13} className="text-primary" /> Last updated {formatDate(post.dateModified)}
-              </span>
-              <Link to="/blogs" className="inline-flex items-center gap-1.5 font-semibold text-primary hover:gap-2.5 transition-all">
-                <ArrowLeft size={14} /> Back to all articles
-              </Link>
-            </div>
+              <div className="text-[16px]">
+                {post.blocks.map((block, i) => (
+                  <Block
+                    key={i}
+                    block={block}
+                    headingId={block.t === "h2" ? h2IdFor(block.c) : undefined}
+                  />
+                ))}
+              </div>
 
-            <div className="mt-8 rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200/80">
-              <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
-                Explore Services &amp; Industries
-              </p>
-              <div className="flex flex-wrap gap-2 text-xs font-semibold">
-                <Link to="/web-design" className="rounded-lg bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200 hover:text-primary">
-                  Website Design
-                </Link>
-                <Link to="/seo" className="rounded-lg bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200 hover:text-primary">
-                  SEO Services
-                </Link>
-                <Link to="/local-seo" className="rounded-lg bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200 hover:text-primary">
-                  Local SEO
-                </Link>
-                <Link to="/industries/dental-clinics" className="rounded-lg bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200 hover:text-primary">
-                  Dental Clinics
-                </Link>
-                <Link to="/industries/restaurants" className="rounded-lg bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200 hover:text-primary">
-                  Restaurants &amp; Cafes
-                </Link>
-                <Link to="/industries/boutiques" className="rounded-lg bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200 hover:text-primary">
-                  Boutiques &amp; Fashion
-                </Link>
-                <Link to="/industries" className="rounded-lg bg-white px-3 py-1.5 text-primary ring-1 ring-primary/20 hover:bg-blue-50">
-                  All Industries
-                </Link>
-                <Link to="/our-work" className="rounded-lg bg-white px-3 py-1.5 text-primary ring-1 ring-primary/20 hover:bg-blue-50">
-                  Portfolio Case Studies
+              {/* Meta Footer + Share */}
+              <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted">
+                <div className="flex flex-wrap items-center gap-4">
+                  <span className="inline-flex items-center gap-1.5">
+                    <RefreshCw size={13} className="text-primary" /> Last updated {formatDate(post.dateModified)}
+                  </span>
+                  <Link to="/blogs" className="inline-flex items-center gap-1.5 font-semibold text-primary hover:gap-2.5 transition-all">
+                    <ArrowLeft size={14} /> Back to all articles
+                  </Link>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyLink}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 font-semibold text-slate-700 hover:bg-blue-50 hover:text-primary transition-colors"
+                  >
+                    {copied ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
+                    {copied ? "Copied!" : "Copy link"}
+                  </button>
+                  <a
+                    href={whatsappShareUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-1.5 font-semibold text-emerald-700 ring-1 ring-emerald-200/80 hover:bg-emerald-100 transition-colors"
+                  >
+                    <Share2 size={13} /> WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              {/* Contextually Matched Services, Industries & Case Studies */}
+              <div className="mt-8 rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200/80">
+                <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Related Services &amp; Work
+                </p>
+                <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                  {contextualLinks.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      className={`rounded-lg bg-white px-3 py-1.5 transition-colors ${item.primary
+                        ? "text-primary ring-1 ring-primary/20 hover:bg-blue-50"
+                        : "text-slate-700 ring-1 ring-slate-200 hover:text-primary"
+                        }`}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </FadeInView>
+
+            {/* Desktop Sticky Reader Sidebar */}
+            <aside className="hidden space-y-5 lg:sticky lg:top-24 lg:block" aria-label="Article navigation sidebar">
+              {toc.length > 0 && (
+                <div className="rounded-2xl bg-card p-5 shadow-medical ring-1 ring-primary/10">
+                  <p className="mb-3.5 flex items-center gap-2 text-sm font-bold text-foreground">
+                    <List size={15} className="text-primary" /> In This Guide
+                  </p>
+                  <nav aria-label="Table of contents">
+                    <ol className="space-y-2 text-xs">
+                      {toc.map((item, idx) => (
+                        <li key={item.id}>
+                          <a
+                            href={`#${item.id}`}
+                            className="flex items-start gap-2 rounded-lg px-2 py-1 text-slate-700 transition-colors hover:bg-blue-50/70 hover:text-primary"
+                          >
+                            <span className="mt-0.5 font-mono text-[11px] font-bold text-primary/70">
+                              {String(idx + 1).padStart(2, "0")}
+                            </span>
+                            <span className="leading-snug">{item.text}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+                </div>
+              )}
+
+              <div className="rounded-2xl bg-gradient-to-br from-blue-950 via-blue-900 to-blue-700 p-5 text-white shadow-medical">
+                <span className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-blue-100">
+                  <Sparkles size={11} /> Free Website &amp; SEO Audit
+                </span>
+                <p className="mb-2 text-base font-bold text-white">
+                  Need Help Fixing This?
+                </p>
+                <p className="mb-4 text-xs leading-relaxed text-blue-100/90">
+                  Share your domain or business goal and we will send an honest review within 1 hour.
+                </p>
+                <Link
+                  to="/contact"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-primary transition-all hover:bg-blue-50"
+                >
+                  Request Free Audit <ArrowRight size={14} />
                 </Link>
               </div>
-            </div>
-          </FadeInView>
+            </aside>
+          </div>
         </div>
       </article>
 
-      {/* Related articles */}
+      {/* Dynamic Topic-Matched Related Articles */}
       {related.length > 0 && (
         <section className="bg-blue-50/80 py-14">
-          <div className="container mx-auto max-w-5xl px-6">
+          <div className="w-full px-4 sm:px-6 lg:px-8">
             <h2 className="mb-8 text-center text-2xl font-bold text-foreground">Continue reading</h2>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
               {related.map((p) => (
                 <Link
                   key={p.slug}
                   to={`/blogs/${p.slug}`}
                   className="flex gap-4 rounded-2xl bg-card p-5 shadow-medical ring-1 ring-primary/10 transition-transform hover:-translate-y-1"
                 >
-                  <img src={p.image} alt={p.imageAlt} loading="lazy" className="h-20 w-28 shrink-0 rounded-xl object-cover" />
+                  {p.image ? (
+                    <img src={p.image} alt={p.imageAlt} loading="lazy" className="h-20 w-28 shrink-0 rounded-xl object-cover" />
+                  ) : (
+                    <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-primary/60 ring-1 ring-blue-100">
+                      <ImageIcon size={20} />
+                    </div>
+                  )}
                   <div>
                     <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">{p.category}</p>
                     <h3 className="text-sm font-bold leading-snug text-foreground">{p.h1}</h3>
