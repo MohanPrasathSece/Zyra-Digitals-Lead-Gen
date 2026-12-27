@@ -19,8 +19,8 @@ export const blog23SeoContentWritingCoimbatore: BlogPost = {
   ],
   intent: "Problem-solving - Businesses frustrated that generic website copy or AI blog posts fail to rank or convert.",
   category: "Content & SEO",
-  datePublished: "2026-12-26",
-  dateModified: "2026-12-26",
+  datePublished: "2026-09-17",
+  dateModified: "2026-09-17",
   image: blog23Cover,
   imageAlt: "Why generic website text and shallow AI blogs fail to win Google traffic or buyer trust",
   blocks: [

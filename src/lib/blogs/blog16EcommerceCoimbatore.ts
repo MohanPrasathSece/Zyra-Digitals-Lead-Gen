@@ -19,8 +19,8 @@ export const blog16EcommerceCoimbatore: BlogPost = {
   ],
   intent: "Problem-solving - Retail sellers tired of manual DM order taking and high marketplace commissions.",
   category: "E-Commerce",
-  datePublished: "2026-12-26",
-  dateModified: "2026-12-26",
+  datePublished: "2026-09-29",
+  dateModified: "2026-09-29",
   image: blog16Cover,
   imageAlt: "Direct e-commerce online store selling without high marketplace fees or repetitive Instagram DMs",
   blocks: [

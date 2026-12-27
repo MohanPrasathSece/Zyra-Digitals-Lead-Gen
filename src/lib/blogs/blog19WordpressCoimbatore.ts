@@ -19,8 +19,8 @@ export const blog19WordpressCoimbatore: BlogPost = {
   ],
   intent: "Problem-solving - Teams frustrated by slow WordPress page builders or nervous about picking the right CMS.",
   category: "WordPress",
-  datePublished: "2026-12-26",
-  dateModified: "2026-12-26",
+  datePublished: "2026-09-25",
+  dateModified: "2026-09-25",
   image: blog19Cover,
   imageAlt: "Fixing a slow WordPress website and hard-to-edit pages with lean custom themes",
   blocks: [

@@ -19,8 +19,8 @@ export const blog15UiUxDesignCoimbatore: BlogPost = {
   ],
   intent: "Problem-solving - Founders losing clicks right after visitors open their site or software interface.",
   category: "UI/UX Design",
-  datePublished: "2026-12-26",
-  dateModified: "2026-12-26",
+  datePublished: "2026-10-07",
+  dateModified: "2026-10-07",
   image: blog15Cover,
   imageAlt: "Why visitors leave your website in 10 seconds without enquiring — UI/UX friction points and solutions",
   blocks: [

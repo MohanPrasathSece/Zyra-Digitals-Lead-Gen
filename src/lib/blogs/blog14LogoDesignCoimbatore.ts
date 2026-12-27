@@ -19,8 +19,8 @@ export const blog14LogoDesignCoimbatore: BlogPost = {
   ],
   intent: "Problem-solving - Business owners running into print blur, signage issues, or trademark limits with template logos.",
   category: "Branding",
-  datePublished: "2026-12-26",
-  dateModified: "2026-12-26",
+  datePublished: "2026-09-09",
+  dateModified: "2026-09-09",
   image: blog14Cover,
   imageAlt: "Why cheap app logos break on signboards, packaging, and uniforms vs custom vector logo files",
   blocks: [

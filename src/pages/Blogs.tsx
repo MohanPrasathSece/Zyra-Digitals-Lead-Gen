@@ -21,6 +21,7 @@ import { blogCollectionSchema } from "@/lib/schema";
 import { BLOG_POSTS, formatDate, readingTime, type BlogPost } from "@/lib/blog";
 import { PAGE_BANNERS } from "@/lib/banners";
 import { SITE } from "@/lib/site";
+import founderPfp from "@/assets/founder-pfp.webp";
 
 const POSTS_PER_PAGE = 9;
 
@@ -35,6 +36,7 @@ const TOPIC_GROUPS: { name: Exclude<TopicGroup, "All">; rawCategories: string[] 
   {
     name: "Web Design & UX",
     rawCategories: [
+      "Website Design & Development",
       "Web Design",
       "UI/UX Design",
       "E-Commerce",
@@ -233,9 +235,14 @@ const Blogs = () => {
               <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
                 Straightforward answers for business owners
               </h2>
-              <p className="mt-1 text-xs font-medium text-slate-600 sm:text-sm">
-                Written by {SITE.founderName} — Web Design &amp; SEO Specialist
-              </p>
+              <div className="mt-2 flex items-center gap-2 text-xs font-medium text-slate-600 sm:text-sm">
+                <img
+                  src={founderPfp}
+                  alt={SITE.founderName}
+                  className="h-6 w-6 shrink-0 rounded-full object-cover ring-1 ring-primary/20"
+                />
+                <span>By {SITE.founderName}, Founder</span>
+              </div>
             </div>
 
             <div className="w-full lg:max-w-md">

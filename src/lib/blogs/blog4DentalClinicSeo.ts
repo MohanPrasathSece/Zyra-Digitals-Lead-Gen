@@ -20,8 +20,8 @@ export const blog4DentalClinicSeo: BlogPost = {
   ],
   intent: "Commercial investigation - clinic owners and dentists looking to grow patient bookings organically.",
   category: "Healthcare SEO",
-  datePublished: "2026-12-04",
-  dateModified: "2026-12-04",
+  datePublished: "2026-08-28",
+  dateModified: "2026-08-28",
   image: blog4Cover,
   imageAlt: "Dental clinic SEO blueprint showing Google search patient discovery, local clinic trust signals, and appointment bookings",
   blocks: [

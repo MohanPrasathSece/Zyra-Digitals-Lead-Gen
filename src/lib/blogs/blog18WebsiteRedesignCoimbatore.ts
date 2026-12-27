@@ -19,8 +19,8 @@ export const blog18WebsiteRedesignCoimbatore: BlogPost = {
   ],
   intent: "Problem-solving - Businesses worried an outdated website loses buyers, yet afraid a rebuild will break SEO.",
   category: "Web Design",
-  datePublished: "2026-12-26",
-  dateModified: "2026-12-26",
+  datePublished: "2026-10-11",
+  dateModified: "2026-10-11",
   image: blog18Cover,
   imageAlt: "Modernizing an outdated website safely without losing existing Google Search rankings",
   blocks: [

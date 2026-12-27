@@ -14,7 +14,6 @@ import {
   RefreshCw,
   Share2,
   Sparkles,
-  User,
 } from "lucide-react";
 import FadeInView from "@/components/FadeInView";
 import CTASection from "@/components/CTASection";
@@ -35,6 +34,7 @@ import {
   type BlogBlock,
 } from "@/lib/blog";
 import { PAGE_BANNERS } from "@/lib/banners";
+import founderPfp from "@/assets/founder-pfp.webp";
 
 /** Renders **bold** and [links](url) inside a plain-text block. */
 const renderInline = (text: string): ReactNode[] => {
@@ -244,12 +244,18 @@ const BlogPost = () => {
             </h1>
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/80">
-              <span className="inline-flex items-center gap-1.5">
-                <User size={14} className="text-white/70" /> By{" "}
-                <Link to="/about" className="font-semibold text-white hover:underline">
-                  {SITE.founderName}
-                </Link>{" "}
-                <span className="text-white/65">• Web Design &amp; SEO Specialist</span>
+              <span className="inline-flex items-center gap-2">
+                <img
+                  src={founderPfp}
+                  alt={SITE.founderName}
+                  className="h-5 w-5 shrink-0 rounded-full object-cover ring-1 ring-white/40"
+                />
+                <span>
+                  By{" "}
+                  <Link to="/about" className="font-semibold text-white hover:underline">
+                    {SITE.founderName}
+                  </Link>
+                </span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CalendarDays size={14} className="text-white/70" /> Published {formatDate(post.datePublished)}
@@ -346,31 +352,27 @@ const BlogPost = () => {
               </div>
 
               {/* Author Bio Card */}
-              <div className="mt-8 flex flex-col gap-4 rounded-2xl bg-blue-50/70 p-5 ring-1 ring-primary/15 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white shadow-sm">
-                    MP
-                  </div>
+              <div className="mt-8 flex items-center justify-between gap-4 rounded-2xl bg-blue-50/70 p-4 sm:p-5 ring-1 ring-primary/15">
+                <div className="flex items-center gap-3.5">
+                  <img
+                    src={founderPfp}
+                    alt={SITE.founderName}
+                    className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-primary/20 shadow-sm"
+                  />
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
-                      Written By
-                    </p>
-                    <p className="text-base font-bold text-foreground">
+                    <p className="text-sm font-bold text-foreground sm:text-base">
                       {SITE.founderName}
                     </p>
-                    <p className="text-xs font-semibold text-slate-600">
-                      Founder, Web Design &amp; SEO Specialist at {SITE.name}
-                    </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
-                      Working directly with business owners on fast websites, technical SEO, and practical conversion growth in Coimbatore and worldwide.
+                    <p className="text-xs text-slate-600 sm:text-sm">
+                      Founder, {SITE.name}
                     </p>
                   </div>
                 </div>
                 <Link
                   to="/about"
-                  className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl bg-white px-4 py-2 text-xs font-semibold text-primary ring-1 ring-primary/20 hover:bg-blue-50 sm:self-center"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-semibold text-primary ring-1 ring-primary/20 hover:bg-blue-50"
                 >
-                  About Author <ArrowRight size={13} />
+                  About <ArrowRight size={13} />
                 </Link>
               </div>
 

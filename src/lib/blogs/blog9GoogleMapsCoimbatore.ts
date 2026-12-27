@@ -19,8 +19,8 @@ export const blog9GoogleMapsCoimbatore: BlogPost = {
   ],
   intent: "Commercial & practical - local Coimbatore business owners wanting top visibility in Google Maps.",
   category: "Local SEO",
-  datePublished: "2026-12-04",
-  dateModified: "2026-12-04",
+  datePublished: "2026-12-14",
+  dateModified: "2026-12-14",
   image: blog9Cover,
   imageAlt: "Google Maps top 3 Map Pack optimization blueprint for local businesses across Coimbatore",
   blocks: [

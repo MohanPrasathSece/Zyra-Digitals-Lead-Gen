@@ -19,8 +19,8 @@ export const blog22WebsiteMaintenanceCoimbatore: BlogPost = {
   ],
   intent: "Problem-solving - Businesses discovering broken contact forms, SSL warnings, or hacked pages months after launch.",
   category: "Website Care",
-  datePublished: "2026-12-26",
-  dateModified: "2026-12-26",
+  datePublished: "2026-09-05",
+  dateModified: "2026-09-05",
   image: blog22Cover,
   imageAlt: "Preventing broken contact forms, expired SSL warnings, and post-launch website downtime",
   blocks: [

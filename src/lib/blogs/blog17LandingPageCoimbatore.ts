@@ -19,8 +19,8 @@ export const blog17LandingPageCoimbatore: BlogPost = {
   ],
   intent: "Problem-solving - Businesses running paid ads that earn clicks without enough phone calls or bookings.",
   category: "Conversion & Web Design",
-  datePublished: "2026-12-26",
-  dateModified: "2026-12-26",
+  datePublished: "2026-10-15",
+  dateModified: "2026-10-15",
   image: blog17Cover,
   imageAlt: "Fixing weak Google Ads and Instagram leads with high-converting landing page design",
   blocks: [

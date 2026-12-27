@@ -19,8 +19,8 @@ export const blog7RealEstateSeo: BlogPost = {
   ],
   intent: "Commercial investigation - real estate builders, promoters and brokers seeking direct inbound buyer leads.",
   category: "Industry SEO",
-  datePublished: "2026-12-04",
-  dateModified: "2026-12-04",
+  datePublished: "2026-08-20",
+  dateModified: "2026-08-20",
   image: blog7Cover,
   imageAlt: "Real estate SEO lead flow illustrating property project landing pages, local Google Map visibility, and direct site visit bookings",
   blocks: [

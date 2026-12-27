@@ -19,8 +19,8 @@ export const blog20MvpDevelopmentCoimbatore: BlogPost = {
   ],
   intent: "Problem-solving - Startup founders trying to validate a software idea fast without running out of budget.",
   category: "Product Engineering",
-  datePublished: "2026-12-26",
-  dateModified: "2026-12-26",
+  datePublished: "2026-09-01",
+  dateModified: "2026-09-01",
   image: blog20Cover,
   imageAlt: "Testing startup web product ideas fast with focused MVP development instead of feature bloat",
   blocks: [

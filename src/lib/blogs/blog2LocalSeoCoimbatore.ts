@@ -19,8 +19,8 @@ export const blog2LocalSeoCoimbatore: BlogPost = {
   ],
   intent: "Informational to commercial - a local business owner trying to understand how to appear in local search.",
   category: "SEO",
-  datePublished: "2026-11-24",
-  dateModified: "2026-12-04",
+  datePublished: "2026-11-04",
+  dateModified: "2026-11-04",
   image: blog2Cover,
   imageAlt: "Local SEO visibility strategy and Google Maps growth illustration for Coimbatore businesses",
   blocks: [

@@ -19,8 +19,8 @@ export const blog6InteriorDesignersSeo: BlogPost = {
   ],
   intent: "Commercial & informational - interior design founders wanting consistent homeowners and office clients from search.",
   category: "Industry SEO",
-  datePublished: "2026-12-04",
-  dateModified: "2026-12-04",
+  datePublished: "2026-08-24",
+  dateModified: "2026-08-24",
   image: blog6Cover,
   imageAlt: "Interior design studio SEO framework illustrating portfolio project ranking, visual search optimization, and client consultations",
   blocks: [

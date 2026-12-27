@@ -19,8 +19,8 @@ export const blog5SolarCompanyLeads: BlogPost = {
   ],
   intent: "Commercial investigation - solar EPC founders and sales heads wanting consistent inbound site surveys.",
   category: "Lead Generation",
-  datePublished: "2026-12-04",
-  dateModified: "2026-12-04",
+  datePublished: "2026-08-16",
+  dateModified: "2026-08-16",
   image: blog5Cover,
   imageAlt: "Solar EPC digital lead generation strategy showing rooftop solar calculator funnels, SEO search demand, and site surveys",
   blocks: [

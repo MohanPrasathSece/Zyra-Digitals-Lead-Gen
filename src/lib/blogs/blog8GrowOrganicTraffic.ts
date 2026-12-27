@@ -19,8 +19,8 @@ export const blog8GrowOrganicTraffic: BlogPost = {
   ],
   intent: "Informational to commercial - business owners and founders wanting sustainable non-paid website traffic.",
   category: "SEO",
-  datePublished: "2026-12-04",
-  dateModified: "2026-12-04",
+  datePublished: "2026-10-31",
+  dateModified: "2026-10-31",
   image: blog8Cover,
   imageAlt: "Strategic 2026 SEO organic traffic growth roadmap covering technical architecture, topic clusters, and search discovery",
   blocks: [

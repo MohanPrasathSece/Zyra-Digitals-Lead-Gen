@@ -19,8 +19,8 @@ export const blog12SeoServicesCoimbatore: BlogPost = {
   ],
   intent: "Problem-solving - Coimbatore business owners frustrated that newer competitors outrank them on Google.",
   category: "SEO",
-  datePublished: "2026-12-26",
-  dateModified: "2026-12-26",
+  datePublished: "2026-11-16",
+  dateModified: "2026-11-16",
   image: blog12Cover,
   imageAlt: "Why competitors rank above you on Google in Coimbatore — SEO ranking gaps and improvement checklist",
   blocks: [

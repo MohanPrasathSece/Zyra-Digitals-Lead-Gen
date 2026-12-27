@@ -19,7 +19,7 @@ export const blog1WebsiteDesignCostCoimbatore: BlogPost = {
   ],
   intent: "Commercial investigation - business owners comparing website design quotes in Coimbatore and India.",
   category: "Web Design",
-  datePublished: "2026-11-24",
+  datePublished: "2026-12-26",
   dateModified: "2026-12-26",
   image: blog1Cover,
   imageAlt: "Business owner reviewing website design architecture, SEO scope, and conversion planning in Coimbatore",

@@ -19,8 +19,8 @@ export const blog11WebsiteDesignCoimbatore: BlogPost = {
   ],
   intent: "Problem-solving - Coimbatore business owners whose website looks fine yet brings few calls or enquiries.",
   category: "Web Design",
-  datePublished: "2026-12-26",
-  dateModified: "2026-12-26",
+  datePublished: "2026-11-20",
+  dateModified: "2026-11-20",
   image: blog11Cover,
   imageAlt: "Why your business website gets visitors but zero calls in Coimbatore — conversion checklist and CTA guide",
   blocks: [

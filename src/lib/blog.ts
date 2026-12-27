@@ -23,6 +23,17 @@ import { blog20MvpDevelopmentCoimbatore } from "@/lib/blogs/blog20MvpDevelopment
 import { blog21SpeedOptimisationCoimbatore } from "@/lib/blogs/blog21SpeedOptimisationCoimbatore";
 import { blog22WebsiteMaintenanceCoimbatore } from "@/lib/blogs/blog22WebsiteMaintenanceCoimbatore";
 import { blog23SeoContentWritingCoimbatore } from "@/lib/blogs/blog23SeoContentWritingCoimbatore";
+import { blog24CreateWebsiteFreeAi } from "@/lib/blogs/blog24CreateWebsiteFreeAi";
+import { blog25CreateWebsiteWithoutCoding } from "@/lib/blogs/blog25CreateWebsiteWithoutCoding";
+import { blog26PortfolioWebsiteFree } from "@/lib/blogs/blog26PortfolioWebsiteFree";
+import { blog27OnlineStoreIndia } from "@/lib/blogs/blog27OnlineStoreIndia";
+import { blog28BuyDomainNameIndia } from "@/lib/blogs/blog28BuyDomainNameIndia";
+import { blog29BusinessEmailDomain } from "@/lib/blogs/blog29BusinessEmailDomain";
+import { blog30WordpressWebsiteScratch } from "@/lib/blogs/blog30WordpressWebsiteScratch";
+import { blog31MobileFriendlyWebsite } from "@/lib/blogs/blog31MobileFriendlyWebsite";
+import { blog32BestWebHostingIndia } from "@/lib/blogs/blog32BestWebHostingIndia";
+import { blog33ConnectDomainWebsite } from "@/lib/blogs/blog33ConnectDomainWebsite";
+import { blog34SmallBusinessWebsiteIndia } from "@/lib/blogs/blog34SmallBusinessWebsiteIndia";
 
 /**
  * Blog content model.
@@ -39,28 +50,39 @@ export type { BlogBlock, BlogPost };
 
 export const BLOG_POSTS: BlogPost[] = [
   blog1WebsiteDesignCostCoimbatore,
-  blog2LocalSeoCoimbatore,
-  blog3SeoVsAeoVsGeo,
-  blog4DentalClinicSeo,
-  blog5SolarCompanyLeads,
-  blog6InteriorDesignersSeo,
-  blog7RealEstateSeo,
-  blog8GrowOrganicTraffic,
+  blog28BuyDomainNameIndia,
+  blog34SmallBusinessWebsiteIndia,
   blog9GoogleMapsCoimbatore,
+  blog24CreateWebsiteFreeAi,
+  blog27OnlineStoreIndia,
+  blog25CreateWebsiteWithoutCoding,
   blog10GenerateWebsiteLeads,
+  blog30WordpressWebsiteScratch,
   blog11WebsiteDesignCoimbatore,
   blog12SeoServicesCoimbatore,
-  blog13BrandingAgencyCoimbatore,
-  blog14LogoDesignCoimbatore,
-  blog15UiUxDesignCoimbatore,
-  blog16EcommerceCoimbatore,
+  blog29BusinessEmailDomain,
+  blog32BestWebHostingIndia,
+  blog2LocalSeoCoimbatore,
+  blog8GrowOrganicTraffic,
+  blog26PortfolioWebsiteFree,
+  blog31MobileFriendlyWebsite,
+  blog33ConnectDomainWebsite,
   blog17LandingPageCoimbatore,
   blog18WebsiteRedesignCoimbatore,
-  blog19WordpressCoimbatore,
-  blog20MvpDevelopmentCoimbatore,
+  blog15UiUxDesignCoimbatore,
   blog21SpeedOptimisationCoimbatore,
-  blog22WebsiteMaintenanceCoimbatore,
+  blog16EcommerceCoimbatore,
+  blog19WordpressCoimbatore,
+  blog3SeoVsAeoVsGeo,
   blog23SeoContentWritingCoimbatore,
+  blog13BrandingAgencyCoimbatore,
+  blog14LogoDesignCoimbatore,
+  blog22WebsiteMaintenanceCoimbatore,
+  blog20MvpDevelopmentCoimbatore,
+  blog4DentalClinicSeo,
+  blog6InteriorDesignersSeo,
+  blog7RealEstateSeo,
+  blog5SolarCompanyLeads,
 ];
 
 export const getPost = (slug?: string) => BLOG_POSTS.find((p) => p.slug === slug);
@@ -74,7 +96,15 @@ export type TopicGroup =
 const TOPIC_MAP: { group: TopicGroup; categories: string[] }[] = [
   {
     group: "Web Design & UX",
-    categories: ["Web Design", "UI/UX Design", "E-Commerce", "WordPress", "Product Engineering", "Website Care"],
+    categories: [
+      "Website Design & Development",
+      "Web Design",
+      "UI/UX Design",
+      "E-Commerce",
+      "WordPress",
+      "Product Engineering",
+      "Website Care",
+    ],
   },
   {
     group: "SEO & Local Search",

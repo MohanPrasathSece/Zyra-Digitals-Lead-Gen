@@ -19,8 +19,8 @@ export const blog21SpeedOptimisationCoimbatore: BlogPost = {
   ],
   intent: "Problem-solving - Businesses losing mobile visitors because pages hang or freeze on cellular connections.",
   category: "Performance & SEO",
-  datePublished: "2026-12-26",
-  dateModified: "2026-12-26",
+  datePublished: "2026-10-03",
+  dateModified: "2026-10-03",
   image: blog21Cover,
   imageAlt: "Diagnosing websites that load fast on office Wi-Fi yet lag on mobile 4G networks",
   blocks: [

@@ -19,8 +19,8 @@ export const blog13BrandingAgencyCoimbatore: BlogPost = {
   ],
   intent: "Problem-solving - Founders realizing mismatched visuals make customers doubt their quality or bargain on price.",
   category: "Branding",
-  datePublished: "2026-12-26",
-  dateModified: "2026-12-26",
+  datePublished: "2026-09-13",
+  dateModified: "2026-09-13",
   image: blog13Cover,
   imageAlt: "Fixing inconsistent branding across digital and print assets for Coimbatore business trust",
   blocks: [

@@ -19,8 +19,8 @@ export const blog10GenerateWebsiteLeads: BlogPost = {
   ],
   intent: "Commercial investigation - business owners getting website visitors without enough phone calls or form submissions.",
   category: "Conversion & Web Design",
-  datePublished: "2026-12-04",
-  dateModified: "2026-12-04",
+  datePublished: "2026-11-28",
+  dateModified: "2026-11-28",
   image: blog10Cover,
   imageAlt: "Business website conversion funnel showing above-the-fold clarity, social proof, streamlined forms, and inbound lead growth",
   blocks: [

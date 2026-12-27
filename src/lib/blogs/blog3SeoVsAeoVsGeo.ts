@@ -19,8 +19,8 @@ export const blog3SeoVsAeoVsGeo: BlogPost = {
   ],
   intent: "Informational - owners and marketers trying to understand how AI search changes their visibility.",
   category: "AI Search",
-  datePublished: "2026-11-24",
-  dateModified: "2026-12-04",
+  datePublished: "2026-09-21",
+  dateModified: "2026-09-21",
   image: blog3Cover,
   imageAlt: "Comparison diagram of SEO, AEO, and GEO visibility across Google Search and AI assistants",
   blocks: [
